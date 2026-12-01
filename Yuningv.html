@@ -156,7 +156,7 @@
             border-radius: 8px;
             border: 1px solid #333;
         }
-        .summary-item { padding: 10px 0; border-bottom: 1px dashed #444; line-height: 1.6; }
+        .summary-item { padding: 10px 0; border-bottom: 1px dashed #444; }
         .summary-item:last-child { border-bottom: none; }
 
         /* --- 練習模式樣式 --- */
@@ -230,7 +230,7 @@
     <!-- 1. 首頁選單 -->
     <div id="menu-screen" class="container">
         <h1>寧寧的英文聽寫多選特訓</h1>
-        <p style="color: #aaa;">共 35 個單字・暗色特仕版</p>
+        <p style="color: #aaa;">共 33 個精選單字</p>
         <button class="menu-btn" onclick="goToExam()">
             <span class="ruby-text">ㄎㄞ ㄕˇ ㄎㄠˇ ㄕˋ</span>
             開始考試
@@ -293,52 +293,47 @@
 
     <script>
         const words = [
-            { en: 'describe', zh: ['描述 (ㄇㄧㄠˊ ㄕㄨˋ)', '形容 (ㄒㄧㄥˊ ㄖㄨㄥˊ)'], mnemonic: 'de (向下) + scribe (寫)。把看到的樣子一五一十寫下來，就是「描述、形容」。' },
-            { en: 'cause', zh: ['原因 (ㄩㄢˊ ㄧㄣ)', '引起 (ㄧㄣˇ ㄑㄧˇ)'], mnemonic: '聽起來像 because (因為)。事情發生「因為」有這個「原因」所「引起」。' },
-            { en: 'effect', zh: ['效果 (ㄒㄧㄠˋ ㄍㄨㄛˇ)', '影響 (ㄧㄥˇ ㄒㄧㄤˇ)'], mnemonic: 'ef (向外) + fect (做)。做出來之後向外產生的「效果、影響」。' },
-            { en: 'alike', zh: ['相像的 (ㄒㄧㄤ ㄒㄧㄤˋ ㄉㄜ˙)', '相似地 (ㄒㄧㄤ ㄙˋ ㄉㄜ˙)'], mnemonic: 'a + like (像)。兩個人長得非常像 (like)，就是「相像的」。' },
-            { en: 'mixture', zh: ['混合物 (ㄏㄨㄣˋ ㄏㄜˊ ㄨˋ)'], mnemonic: 'mix (混合) + ture (名詞字尾)。把各種材料混合在一起的東西就是「混合物」。' },
-            { en: 'blend', zh: ['混合 (ㄏㄨㄣˋ ㄏㄜˊ)', '融合 (ㄖㄨㄥˊ ㄏㄜˊ)'], mnemonic: '想像用 blender (果汁機) 把各種水果「混合、融合」在一起。' },
-            { en: 'major', zh: ['主要的 (ㄓㄨˇ ㄧㄠˋ ㄉㄜ˙)', '重大的 (ㄓㄨㄥˋ ㄉㄚˋ ㄉㄜ˙)'], mnemonic: 'maj (大，跟 mega 類似) + or。佔最大部分的，就是「主要的、重大的」。' },
-            { en: 'ginger', zh: ['薑 (ㄐㄧㄤ)'], mnemonic: '想到薑餅人 (gingerbread man)，裡面辛辣香甜的材料就是「薑」。' },
-            { en: 'kitten', zh: ['小貓 (ㄒㄧㄠˇ ㄇㄠ)'], mnemonic: '聽起來像 Hello Kitty 的 Kitty！可愛的 Kitty 就是一隻「小貓」。' },
-            { en: 'character', zh: ['角色 (ㄐㄩㄝˊ ㄙㄜˋ)', '性格 (ㄒㄧㄥˋ ㄍㄜˊ)'], mnemonic: '故事裡每一個「角色」，都有自己獨特的「性格」。' },
-            { en: 'speech', zh: ['演講 (ㄧㄢˇ ㄐㄧㄤˇ)', '言語 (ㄧㄢˊ ㄩˇ)'], mnemonic: '由 speak (說話) 演變而來。在台上對大家說話就是「演講」。' },
-            { en: 'phone', zh: ['電話 (ㄉㄧㄢˋ ㄏㄨㄚˋ)'], mnemonic: 'telephone 或 smartphone 的簡稱，每天都會看到的「電話」。' },
-            { en: 'shutter', zh: ['快門 (ㄎㄨㄞˋ ㄇㄣˊ)', '百葉窗 (ㄅㄞˇ ㄧㄝˋ ㄔㄨㄤ)'], mnemonic: 'shut (關閉) + ter。拍照時「咔嚓」快速開關的是「快門」，窗戶上可開關的是「百葉窗」。' },
-            { en: 'width', zh: ['寬度 (ㄎㄨㄢ ㄉㄨˋ)'], mnemonic: 'wide (寬的) + th (名詞字尾)。代表東西有多寬，也就是「寬度」。' },
-            { en: 'whistle', zh: ['口哨 (ㄎㄡˇ ㄕㄠˋ)', '吹口哨 (ㄔㄨㄟ ㄎㄡˇ ㄕㄠˋ)'], mnemonic: '唸起來「威索～」的聲音，就像吹「口哨」發出的清脆聲響。' },
-            { en: 'pitch', zh: ['投擲 (ㄊㄡˊ ㄓˊ)', '音高 (ㄧㄣ ㄍㄠ)'], mnemonic: '棒球裡的投手叫 pitcher，他把球「投擲」出去；在音樂裡則代表「音高」。' },
-            { en: 'wren', zh: ['鷦鷯 (ㄐㄧㄠ ㄌㄧㄠˊ)'], mnemonic: 'w 不發音，聽起來像 ran (跑的過去式)。這種嬌小的「鷦鷯」鳥在樹枝間跑得很快。' },
-            { en: 'breakfast', zh: ['早餐 (ㄗㄠˇ ㄘㄢ)'], mnemonic: 'break (打破) + fast (禁食)。打破一整晚沒吃東西的狀態，就是吃「早餐」。' },
-            { en: 'flight', zh: ['飛行 (ㄈㄟ ㄒㄧㄥˊ)', '班機 (ㄅㄢ ㄐㄧ)'], mnemonic: '由 fly (飛) 變化而來的名詞，代表在空中「飛行」或搭乘的「班機」。' },
-            { en: 'knot', zh: ['結 (ㄐㄧㄝˊ)', '打結 (ㄉㄚˇ ㄐㄧㄝˊ)'], mnemonic: 'k 不發音，唸起來像 not (不)。繩子「打結」了，怎麼解也解「不」開！' },
-            { en: 'branch', zh: ['樹枝 (ㄕㄨˋ ㄓ)', '分支 (ㄈㄣ ㄓ)'], mnemonic: '聽起來像 bench (長椅)。想像一張用粗壯「樹枝」做成的木製長椅。' },
-            { en: 'wreath', zh: ['花環 (ㄏㄨㄚ ㄏㄨㄢˊ)'], mnemonic: 'w 不發音，長得很像 breath (呼吸)。聖誕節門上掛著清香的「花環」，讓人忍不住深呼吸。' },
-            { en: 'know', zh: ['知道 (ㄓ ㄉㄠˋ)', '認識 (ㄖㄣˋ ㄕˋ)'], mnemonic: 'k 不發音，唸起來像 no (不)。這題太簡單了，沒有人會說「不」知道！' },
-            { en: 'blame', zh: ['責怪 (ㄗㄜˊ ㄍㄨㄞˋ)', '歸咎 (ㄍㄨㄟ ㄐㄧㄡˋ)'], mnemonic: 'b + lame (跛腳的/站不住腳的)。找一個站不住腳的藉口，把錯都「責怪」到別人頭上。' },
-            { en: 'country', zh: ['國家 (ㄍㄨㄛˊ ㄐㄧㄚ)', '鄉村 (ㄒㄧㄤ ㄘㄨㄣ)'], mnemonic: 'count (計算) + try (嘗試)。在這個「國家」裡，嘗試計算一下「鄉村」有多少座農場。' },
-            { en: 'blank', zh: ['空白的 (ㄎㄨㄥˋ ㄅㄞˊ ㄉㄜ˙)'], mnemonic: '長得很像 black (黑色)，但把 c 換成 n，反而是什麼都沒寫、一片「空白的」。' },
-            { en: 'achieve', zh: ['達成 (ㄉㄚˊ ㄔㄥˊ)', '實現 (ㄕˊ ㄒㄧㄢˋ)'], mnemonic: 'a + chieve (像 chief 首領)。經過努力，終於「達成」目標成為首領！' },
-            { en: 'clean', zh: ['乾淨的 (ㄍㄢ ㄐㄧㄥˋ ㄉㄜ˙)', '清潔 (ㄑㄧㄥ ㄐㄧㄝˊ)'], mnemonic: 'c + lean (傾斜)。彎腰傾斜身體把地板擦得「乾淨」又「清潔」。' },
-            { en: 'clear', zh: ['清楚的 (ㄑㄧㄥ ㄔㄨˇ ㄉㄜ˙)', '清除 (ㄑㄧㄥ ㄔㄨˊ)'], mnemonic: 'c + ear (耳朵)。把耳朵「清除」乾淨，聽聲音就變得很「清楚」了。' },
-            { en: 'again', zh: ['再一次 (ㄗㄞˋ ㄧ ㄘˋ)', '又 (ㄧㄡˋ)'], mnemonic: 'a + gain (獲得)。想要「再一次」獲得好成績！' },
-            { en: 'greatness', zh: ['偉大 (ㄨㄟˇ ㄉㄚˋ)'], mnemonic: 'great (偉大的) + ness (名詞字尾)。代表一種「偉大」的特質。' },
-            { en: 'contain', zh: ['包含 (ㄅㄠ ㄏㄢˊ)', '容納 (ㄖㄨㄥˊ ㄋㄚˋ)'], mnemonic: 'con (一起) + tain (拿住)。把所有東西一起拿住在裡面，就是「包含、容納」（貨櫃叫 container）。' },
-            { en: 'child', zh: ['小孩 (ㄒㄧㄠˇ ㄏㄞˊ)'], mnemonic: '複數是 children，代表充滿活力的「小孩」。' },
-            { en: 'narrator', zh: ['旁白 (ㄆㄤˊ ㄅㄞˊ)', '敘述者 (ㄒㄩˋ ㄕㄨˋ ㄓㄜˇ)'], mnemonic: 'narrate (敘述故事) + or (的人)。在電影或故事裡負責講故事的人就是「旁白、敘述者」。' },
-            { en: 'heaven', zh: ['天堂 (ㄊㄧㄢ ㄊㄤˊ)'], mnemonic: 'he + a + ven (像 seven 七)。傳說中飛過七重雲霄就能到達美麗的「天堂」。' }
+            { en: 'watershed', zh: ['分水嶺 (ㄈㄣ ㄕㄨㄟˇ ㄌㄧㄥˇ)', '轉折點 (ㄓㄨㄢˇ ㄓㄜˊ ㄉㄧㄢˇ)'], mnemonic: 'water (水) + shed (流散)。水流分開流散的山嶺就是「分水嶺」，也引申為事情的重要「轉折點」。' },
+            { en: 'habitat', zh: ['棲息地 (ㄑㄧ ㄒㄧˊ ㄉㄧˋ)'], mnemonic: 'habit (習慣) + at (在)。動物習慣住在那裡的地方，就是牠的「棲息地」。' },
+            { en: 'climate', zh: ['氣候 (ㄑㄧˋ ㄏㄡˋ)'], mnemonic: '聽起來像 climb (爬) + ate。爬山爬得越高，山上的「氣候」就越冷。' },
+            { en: 'value', zh: ['價值 (ㄐㄧㄚˋ ㄓˊ)', '重視 (ㄓㄨㄥˋ ㄕˋ)'], mnemonic: 'val (強壯/有價值的) + ue。就像 valuable (貴重的)，代表東西的「價值」或「重視」它。' },
+            { en: 'tropical', zh: ['熱帶的 (ㄖㄜˋ ㄉㄞˋ ㄉㄜ˙)'], mnemonic: 'tropic (回歸線/熱帶) + al (的)。位於南北回歸線之間、非常炎熱的「熱帶的」。' },
+            { en: 'dense', zh: ['密集的 (ㄇㄧˋ ㄐㄧˊ ㄉㄜ˙)', '濃密的 (ㄋㄨㄥˊ ㄇㄧˋ ㄉㄜ˙)'], mnemonic: '聽起來像 dance (跳舞)。舞池裡大家擠在一起跳舞，人潮非常「密集的」。' },
+            { en: 'chalk', zh: ['粉筆 (ㄈㄣˇ ㄅㄧˇ)'], mnemonic: '聽起來像 talk (說話)。老師一邊說話 (talk)，一邊拿著「粉筆」在黑板上寫字。' },
+            { en: 'August', zh: ['八月 (ㄅㄚ ㄩㄝˋ)'], mnemonic: '來自羅馬皇帝奧古斯都 (Augustus) 的名字，他把自己的名字命名為「八月」。' },
+            { en: 'crawl', zh: ['爬行 (ㄆㄚˊ ㄒㄧㄥˊ)'], mnemonic: '聽起來像 claw (爪子)。動物用爪子在地上慢慢「爬行」。' },
+            { en: 'foundation', zh: ['地基 (ㄉㄧˋ ㄐㄧ)', '基礎 (ㄐㄧ ㄔㄨˇ)'], mnemonic: 'found (建立) + ation (名詞字尾)。蓋房子最先建立的底部就是「地基」與「基礎」。' },
+            { en: 'annoy', zh: ['惹惱 (ㄖㄜˇ ㄋㄠˇ)', '使煩惱 (ㄕˇ ㄈㄢˊ ㄋㄠˇ)'], mnemonic: 'a + noise (噪音)。一直製造噪音會讓人覺得很煩，把人「惹惱」。' },
+            { en: 'cancel', zh: ['取消 (ㄑㄩˇ ㄒㄧㄠ)'], mnemonic: 'can (能夠) + cell (格子)。把行事曆格子裡的計畫畫掉，就是「取消」。' },
+            { en: 'false', zh: ['錯誤的 (ㄘㄨㄛˋ ㄨˋ ㄉㄜ˙)', '假的 (ㄐㄧㄚˇ ㄉㄜ˙)'], mnemonic: '聽起來像 fall (跌倒)。踩到「假的」地板害人跌倒了。' },
+            { en: 'author', zh: ['作者 (ㄗㄨㄛˋ ㄓㄜˇ)'], mnemonic: 'auth (創造/權威) + or (人)。創造出這本書的人就是「作者」。' },
+            { en: 'lawn', zh: ['草坪 (ㄘㄠˇ ㄆㄧㄥˊ)', '草地 (ㄘㄠˇ ㄉㄧˋ)'], mnemonic: '聽起來像 long (長的)。這片「草坪」上的草長得好長 (long)，該修剪了。' },
+            { en: 'our', zh: ['我們的 (ㄨㄛˇ ㄇㄣ˙ ㄉㄜ˙)'], mnemonic: '和 hour (小時) 發音相同。這個小時是屬於「我們的」快樂時光。' },
+            { en: 'loyal', zh: ['忠誠的 (ㄓㄨㄥ ㄔㄥˊ ㄉㄜ˙)'], mnemonic: '和 royal (皇室的) 只差第一個字母。騎士對皇室 (royal) 都是非常「忠誠的」。' },
+            { en: 'label', zh: ['標籤 (ㄅㄧㄠ ㄑㄧㄢ)', '貼標籤 (ㄊㄧㄝ ㄅㄧㄠ ㄑㄧㄢ)'], mnemonic: '聽起來像 table (桌子)。把「標籤」貼在桌子 (table) 上做記號。' },
+            { en: 'salt', zh: ['鹽 (ㄧㄢˊ)'], mnemonic: '想像煮湯的時候，撒一點「鹽」讓湯變鹹。' },
+            { en: 'autograph', zh: ['親筆簽名 (ㄑㄧㄣ ㄅㄧˇ ㄑㄧㄢ ㄇㄧㄥˊ)'], mnemonic: 'auto (自己) + graph (寫)。明星自己親手寫下來的名字，就是「親筆簽名」。' },
+            { en: 'outside', zh: ['在外面 (ㄗㄞˋ ㄨㄞˋ ㄇㄧㄢˋ)', '外部 (ㄨㄞˋ ㄅㄨˋ)'], mnemonic: 'out (出去) + side (邊)。走到外面的那一邊，就是「在外面」。' },
+            { en: 'corner', zh: ['角落 (ㄐㄧㄠˇ ㄌㄨㄛˋ)', '轉角 (ㄓㄨㄢˇ ㄐㄧㄠˇ)'], mnemonic: 'corn (玉米) + er。把玉米 (corn) 堆放在房間的「角落」。' },
+            { en: 'cookie', zh: ['餅乾 (ㄅㄧㄥˇ ㄍㄢ)'], mnemonic: 'cook (烹飪) + ie。在烤箱裡烤出來香噴噴的「餅乾」。' },
+            { en: 'correct', zh: ['正確的 (ㄓㄥˋ ㄑㄩㄝˋ ㄉㄜ˙)', '改正 (ㄍㄞˇ ㄓㄥˋ)'], mnemonic: 'cor (完全) + rect (直的/正的)。完全筆直端正的，就是「正確的」。' },
+            { en: 'cream', zh: ['奶油 (ㄋㄞˇ ㄧㄡˊ)'], mnemonic: '包含在 ice cream (冰淇淋) 裡面，香甜滑順的「奶油」。' },
+            { en: 'drop', zh: ['掉落 (ㄉㄧㄠˋ ㄌㄨㄛˋ)', '水滴 (ㄕㄨㄟˇ ㄉㄧ)'], mnemonic: '聽起來像「抓破」。手沒抓穩，東西就「掉落」了；也指一滴「水滴」。' },
+            { en: 'exact', zh: ['精確的 (ㄐㄧㄥ ㄑㄩㄝˋ ㄉㄜ˙)', '確切的 (ㄑㄩㄝˋ ㄑㄧㄝˋ ㄉㄜ˙)'], mnemonic: 'ex (完全) + act (行動)。每個動作都做到完全無誤，就是「精確的」。' },
+            { en: 'cotton', zh: ['棉花 (ㄇㄧㄢˊ ㄏㄨㄚ)', '棉布 (ㄇㄧㄢˊ ㄅㄨˋ)'], mnemonic: '聽起來像 coat (外套) + on。穿上用柔軟「棉花」做成的保暖外套。' },
+            { en: 'ankles', zh: ['腳踝 (ㄐㄧㄠˇ ㄏㄨㄞˊ)'], mnemonic: '聽起來像 uncles (叔叔們)。叔叔們跑步時不小心扭到了「腳踝」(複數)。' },
+            { en: 'engineer', zh: ['工程師 (ㄍㄨㄥ ㄔㄥˊ ㄕ)'], mnemonic: 'engine (引擎) + eer (從事...的人)。設計和修理引擎的人就是「工程師」。' },
+            { en: 'encourage', zh: ['鼓勵 (ㄍㄨˇ ㄌㄧˋ)'], mnemonic: 'en (使...) + courage (勇氣)。給別人勇氣，就是「鼓勵」他。' },
+            { en: 'drug', zh: ['藥物 (ㄧㄠˋ ㄨˋ)', '毒品 (ㄉㄨˊ ㄆㄧㄣˇ)'], mnemonic: '聽起來像 drag (拖拉)。亂吃「藥物」或「毒品」會把身體健康往下拖垮。' },
+            { en: 'vanished', zh: ['消失了 (ㄒㄧㄠ ㄕ ㄌㄜ˙)'], mnemonic: 'van (廂型車) + ish + ed。魔術師把整台廂型車 (van) 變「消失了」。' }
         ];
 
         /* --- 語音朗讀 API --- */
         function speakWord(word) {
             if ('speechSynthesis' in window) {
-                window.speechSynthesis.cancel();
                 const utterance = new SpeechSynthesisUtterance(word);
                 utterance.lang = 'en-US';
                 window.speechSynthesis.speak(utterance);
-            } else {
-                alert("很抱歉，您的瀏覽器目前不支援語音朗讀功能。");
             }
         }
 
@@ -368,7 +363,6 @@
             document.getElementById('menu-screen').style.display = 'none';
             document.getElementById('exam-screen').style.display = 'block';
             document.getElementById('practice-screen').style.display = 'none';
-            document.getElementById('exam-options').style.display = 'block';
             startGame(words);
         }
 
@@ -508,7 +502,7 @@
             });
             shuffle(allOtherZhs);
             
-            let targetCount = Math.max(4, correctZhs.length + 2);
+            let targetCount = Math.max(4, correctZhs.length + 1);
             while (options.length < targetCount && allOtherZhs.length > 0) {
                 let distractor = allOtherZhs.pop();
                 if (!options.includes(distractor)) {
@@ -531,6 +525,7 @@
             isWaitingToContinue = false;
             
             document.getElementById('question').textContent = '請聽發音，拼出單字，並勾選所有正確的中文意思：';
+            document.getElementById('exam-options').style.display = 'block';
             document.getElementById('exam-restart').style.display = 'none';
             document.getElementById('exam-retest').style.display = 'none';
             document.getElementById('wrong-words-summary').style.display = 'none';
@@ -642,7 +637,7 @@
                 
                 submitBtn.textContent = '下一題 ⏭';
                 submitBtn.className = 'exam-btn exam-btn-next';
-                wrongWords.push({ zh: q.zh.join(' / '), en: q.en, user: userAnswer, selectedZh: selectedOptions.join(' / '), mnemonic: q.mnemonic });
+                wrongWords.push({ zh: q.zh.join(' / '), en: q.en, user: userAnswer, selectedZh: selectedOptions.join(' / ') });
             }
             updateScore();
         }
@@ -672,12 +667,10 @@
                 let html = '<h3 style="color:#ff1744; margin-top:0;">📝 錯題總結報告：</h3>';
                 wrongWords.forEach((w, idx) => {
                     html += `<div class="summary-item">
-                        <b>${idx + 1}. 正確答案：<span style="color:#00e676;">${w.en}</span></b>
-                        <button class="small-btn" onclick="speakWord('${w.en}')" style="margin-left:8px;">🔊 發音</button><br>
+                        <b>${idx + 1}. 正確答案：<span style="color:#00e676;">${w.en}</span></b><br>
                         ✅ 正確意思：${w.zh}<br>
                         ❌ 你的拼寫：<span style="color:#ff5252; text-decoration: line-through;">${w.user || '(未輸入)'}</span><br>
-                        ❌ 你的選擇：<span style="color:#ff5252;">${w.selectedZh || '(未選擇)'}</span><br>
-                        💡 <span style="color:#b0bec5; font-size:14px;">${w.mnemonic}</span>
+                        ❌ 你的選擇：<span style="color:#ff5252;">${w.selectedZh || '(未選擇)'}</span>
                     </div>`;
                 });
                 summaryDiv.innerHTML = html;
@@ -692,12 +685,10 @@
             if (e.key === 'Enter') checkExamAnswer();
         });
         document.getElementById('exam-restart').addEventListener('click', () => {
-            document.getElementById('exam-options').style.display = 'block';
             startGame(words);
         });
         document.getElementById('exam-retest').addEventListener('click', () => {
             if (wrongWords.length > 0) {
-                document.getElementById('exam-options').style.display = 'block';
                 const retestWords = words.filter(w => wrongWords.some(ww => ww.en === w.en));
                 startGame(retestWords);
             }
