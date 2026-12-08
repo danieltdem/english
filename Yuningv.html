@@ -230,7 +230,7 @@
     <!-- 1. 首頁選單 -->
     <div id="menu-screen" class="container">
         <h1>寧寧的英文聽寫多選特訓</h1>
-        <p style="color: #aaa;">共 33 個精選單字</p>
+        <p style="color: #aaa;">共 32 個精選單字</p>
         <button class="menu-btn" onclick="goToExam()">
             <span class="ruby-text">ㄎㄞ ㄕˇ ㄎㄠˇ ㄕˋ</span>
             開始考試
@@ -293,39 +293,38 @@
 
     <script>
         const words = [
-            { en: 'watershed', zh: ['分水嶺 (ㄈㄣ ㄕㄨㄟˇ ㄌㄧㄥˇ)', '轉折點 (ㄓㄨㄢˇ ㄓㄜˊ ㄉㄧㄢˇ)'], mnemonic: 'water (水) + shed (流散)。水流分開流散的山嶺就是「分水嶺」，也引申為事情的重要「轉折點」。' },
-            { en: 'habitat', zh: ['棲息地 (ㄑㄧ ㄒㄧˊ ㄉㄧˋ)'], mnemonic: 'habit (習慣) + at (在)。動物習慣住在那裡的地方，就是牠的「棲息地」。' },
-            { en: 'climate', zh: ['氣候 (ㄑㄧˋ ㄏㄡˋ)'], mnemonic: '聽起來像 climb (爬) + ate。爬山爬得越高，山上的「氣候」就越冷。' },
-            { en: 'value', zh: ['價值 (ㄐㄧㄚˋ ㄓˊ)', '重視 (ㄓㄨㄥˋ ㄕˋ)'], mnemonic: 'val (強壯/有價值的) + ue。就像 valuable (貴重的)，代表東西的「價值」或「重視」它。' },
-            { en: 'tropical', zh: ['熱帶的 (ㄖㄜˋ ㄉㄞˋ ㄉㄜ˙)'], mnemonic: 'tropic (回歸線/熱帶) + al (的)。位於南北回歸線之間、非常炎熱的「熱帶的」。' },
-            { en: 'dense', zh: ['密集的 (ㄇㄧˋ ㄐㄧˊ ㄉㄜ˙)', '濃密的 (ㄋㄨㄥˊ ㄇㄧˋ ㄉㄜ˙)'], mnemonic: '聽起來像 dance (跳舞)。舞池裡大家擠在一起跳舞，人潮非常「密集的」。' },
-            { en: 'chalk', zh: ['粉筆 (ㄈㄣˇ ㄅㄧˇ)'], mnemonic: '聽起來像 talk (說話)。老師一邊說話 (talk)，一邊拿著「粉筆」在黑板上寫字。' },
-            { en: 'August', zh: ['八月 (ㄅㄚ ㄩㄝˋ)'], mnemonic: '來自羅馬皇帝奧古斯都 (Augustus) 的名字，他把自己的名字命名為「八月」。' },
-            { en: 'crawl', zh: ['爬行 (ㄆㄚˊ ㄒㄧㄥˊ)'], mnemonic: '聽起來像 claw (爪子)。動物用爪子在地上慢慢「爬行」。' },
-            { en: 'foundation', zh: ['地基 (ㄉㄧˋ ㄐㄧ)', '基礎 (ㄐㄧ ㄔㄨˇ)'], mnemonic: 'found (建立) + ation (名詞字尾)。蓋房子最先建立的底部就是「地基」與「基礎」。' },
-            { en: 'annoy', zh: ['惹惱 (ㄖㄜˇ ㄋㄠˇ)', '使煩惱 (ㄕˇ ㄈㄢˊ ㄋㄠˇ)'], mnemonic: 'a + noise (噪音)。一直製造噪音會讓人覺得很煩，把人「惹惱」。' },
-            { en: 'cancel', zh: ['取消 (ㄑㄩˇ ㄒㄧㄠ)'], mnemonic: 'can (能夠) + cell (格子)。把行事曆格子裡的計畫畫掉，就是「取消」。' },
-            { en: 'false', zh: ['錯誤的 (ㄘㄨㄛˋ ㄨˋ ㄉㄜ˙)', '假的 (ㄐㄧㄚˇ ㄉㄜ˙)'], mnemonic: '聽起來像 fall (跌倒)。踩到「假的」地板害人跌倒了。' },
-            { en: 'author', zh: ['作者 (ㄗㄨㄛˋ ㄓㄜˇ)'], mnemonic: 'auth (創造/權威) + or (人)。創造出這本書的人就是「作者」。' },
-            { en: 'lawn', zh: ['草坪 (ㄘㄠˇ ㄆㄧㄥˊ)', '草地 (ㄘㄠˇ ㄉㄧˋ)'], mnemonic: '聽起來像 long (長的)。這片「草坪」上的草長得好長 (long)，該修剪了。' },
-            { en: 'our', zh: ['我們的 (ㄨㄛˇ ㄇㄣ˙ ㄉㄜ˙)'], mnemonic: '和 hour (小時) 發音相同。這個小時是屬於「我們的」快樂時光。' },
-            { en: 'loyal', zh: ['忠誠的 (ㄓㄨㄥ ㄔㄥˊ ㄉㄜ˙)'], mnemonic: '和 royal (皇室的) 只差第一個字母。騎士對皇室 (royal) 都是非常「忠誠的」。' },
-            { en: 'label', zh: ['標籤 (ㄅㄧㄠ ㄑㄧㄢ)', '貼標籤 (ㄊㄧㄝ ㄅㄧㄠ ㄑㄧㄢ)'], mnemonic: '聽起來像 table (桌子)。把「標籤」貼在桌子 (table) 上做記號。' },
-            { en: 'salt', zh: ['鹽 (ㄧㄢˊ)'], mnemonic: '想像煮湯的時候，撒一點「鹽」讓湯變鹹。' },
-            { en: 'autograph', zh: ['親筆簽名 (ㄑㄧㄣ ㄅㄧˇ ㄑㄧㄢ ㄇㄧㄥˊ)'], mnemonic: 'auto (自己) + graph (寫)。明星自己親手寫下來的名字，就是「親筆簽名」。' },
-            { en: 'outside', zh: ['在外面 (ㄗㄞˋ ㄨㄞˋ ㄇㄧㄢˋ)', '外部 (ㄨㄞˋ ㄅㄨˋ)'], mnemonic: 'out (出去) + side (邊)。走到外面的那一邊，就是「在外面」。' },
-            { en: 'corner', zh: ['角落 (ㄐㄧㄠˇ ㄌㄨㄛˋ)', '轉角 (ㄓㄨㄢˇ ㄐㄧㄠˇ)'], mnemonic: 'corn (玉米) + er。把玉米 (corn) 堆放在房間的「角落」。' },
-            { en: 'cookie', zh: ['餅乾 (ㄅㄧㄥˇ ㄍㄢ)'], mnemonic: 'cook (烹飪) + ie。在烤箱裡烤出來香噴噴的「餅乾」。' },
-            { en: 'correct', zh: ['正確的 (ㄓㄥˋ ㄑㄩㄝˋ ㄉㄜ˙)', '改正 (ㄍㄞˇ ㄓㄥˋ)'], mnemonic: 'cor (完全) + rect (直的/正的)。完全筆直端正的，就是「正確的」。' },
-            { en: 'cream', zh: ['奶油 (ㄋㄞˇ ㄧㄡˊ)'], mnemonic: '包含在 ice cream (冰淇淋) 裡面，香甜滑順的「奶油」。' },
-            { en: 'drop', zh: ['掉落 (ㄉㄧㄠˋ ㄌㄨㄛˋ)', '水滴 (ㄕㄨㄟˇ ㄉㄧ)'], mnemonic: '聽起來像「抓破」。手沒抓穩，東西就「掉落」了；也指一滴「水滴」。' },
-            { en: 'exact', zh: ['精確的 (ㄐㄧㄥ ㄑㄩㄝˋ ㄉㄜ˙)', '確切的 (ㄑㄩㄝˋ ㄑㄧㄝˋ ㄉㄜ˙)'], mnemonic: 'ex (完全) + act (行動)。每個動作都做到完全無誤，就是「精確的」。' },
-            { en: 'cotton', zh: ['棉花 (ㄇㄧㄢˊ ㄏㄨㄚ)', '棉布 (ㄇㄧㄢˊ ㄅㄨˋ)'], mnemonic: '聽起來像 coat (外套) + on。穿上用柔軟「棉花」做成的保暖外套。' },
-            { en: 'ankles', zh: ['腳踝 (ㄐㄧㄠˇ ㄏㄨㄞˊ)'], mnemonic: '聽起來像 uncles (叔叔們)。叔叔們跑步時不小心扭到了「腳踝」(複數)。' },
-            { en: 'engineer', zh: ['工程師 (ㄍㄨㄥ ㄔㄥˊ ㄕ)'], mnemonic: 'engine (引擎) + eer (從事...的人)。設計和修理引擎的人就是「工程師」。' },
-            { en: 'encourage', zh: ['鼓勵 (ㄍㄨˇ ㄌㄧˋ)'], mnemonic: 'en (使...) + courage (勇氣)。給別人勇氣，就是「鼓勵」他。' },
-            { en: 'drug', zh: ['藥物 (ㄧㄠˋ ㄨˋ)', '毒品 (ㄉㄨˊ ㄆㄧㄣˇ)'], mnemonic: '聽起來像 drag (拖拉)。亂吃「藥物」或「毒品」會把身體健康往下拖垮。' },
-            { en: 'vanished', zh: ['消失了 (ㄒㄧㄠ ㄕ ㄌㄜ˙)'], mnemonic: 'van (廂型車) + ish + ed。魔術師把整台廂型車 (van) 變「消失了」。' }
+            { en: 'compare', zh: ['比較 (ㄅㄧˇ ㄐㄧㄠˋ)', '比喻 (ㄅㄧˇ ㄩˋ)'], mnemonic: 'com (一起) + pare (配對/相等)。把兩個東西放在一起配對看看，就是「比較」。' },
+            { en: 'feature', zh: ['特徵 (ㄊㄜˋ ㄓㄥ)', '特色 (ㄊㄜˋ ㄙㄜˋ)'], mnemonic: '聽起來像 future (未來)。這台手機有很多充滿未來感的新「特色」與「特徵」。' },
+            { en: 'below', zh: ['在...下面 (ㄗㄞˋ...ㄒㄧㄚˋ ㄇㄧㄢˋ)'], mnemonic: 'be + low (低的)。在很低的位置，也就是「在...下面」。' },
+            { en: 'interview', zh: ['面試 (ㄇㄧㄢˋ ㄕˋ)', '採訪 (ㄘㄞˇ ㄈㄤˇ)'], mnemonic: 'inter (互相) + view (看)。兩個人面對面互相觀看、交談，就是「面試」或「採訪」。' },
+            { en: 'title', zh: ['標題 (ㄅㄧㄠ ㄊㄧˊ)', '頭銜 (ㄊㄡˊ ㄒㄧㄢˊ)'], mnemonic: '聽起來像 tie (領帶) + tle。戴上領帶的大人物通常有很厲害的「頭銜」，文章開頭則有「標題」。' },
+            { en: 'apartment', zh: ['公寓 (ㄍㄨㄥ ㄩˋ)'], mnemonic: 'a + part (部分) + ment。一棟大樓被隔成很多小部分分開住，就是「公寓」。' },
+            { en: 'discover', zh: ['發現 (ㄈㄚ ㄒㄧㄢˋ)'], mnemonic: 'dis (移除) + cover (蓋子)。把蓋子掀開來，就會「發現」裡面的秘密。' },
+            { en: 'confirm', zh: ['確認 (ㄑㄩㄝˋ ㄖㄣˋ)', '證實 (ㄓㄥˋ ㄕˊ)'], mnemonic: 'con (完全) + firm (堅定/穩固)。讓事情變得完全穩固無誤，就是「確認」或「證實」。' },
+            { en: 'alligator', zh: ['短吻鱷 (ㄉㄨㄢˇ ㄨㄣˇ ㄜˋ)', '鱷魚 (ㄜˋ ㄩˊ)'], mnemonic: '想像它張開大嘴把 all (全部) 東西都一口吃掉 (ate -> gator)，就是兇猛的「短吻鱷」。' },
+            { en: 'purple', zh: ['紫色 (ㄗˇ ㄙㄜˋ)', '紫色的 (ㄗˇ ㄙㄜˋ ㄉㄜ˙)'], mnemonic: '聽起來像 people (人們)。以前只有皇室的人們才能穿「紫色」的衣服。' },
+            { en: 'Arkansas', zh: ['阿肯色州 (ㄚ ㄎㄣˇ ㄙㄜˋ ㄓㄡ)'], mnemonic: 'Ar + Kansas (堪薩斯州)。美國的一個州，特別注意字尾的 s 不發音喔！' },
+            { en: 'fern', zh: ['蕨類植物 (ㄐㄩㄝˊ ㄌㄟˋ ㄓˊ ㄨˋ)'], mnemonic: '聽起來像 fur (毛皮)。有些「蕨類植物」剛長出來的捲曲嫩芽上毛茸茸的，很像毛皮。' },
+            { en: 'thirsty', zh: ['口渴的 (ㄎㄡˇ ㄎㄜˇ ㄉㄜ˙)'], mnemonic: '聽起來像 thirty (三十)。一次跑了三十公里，一定會覺得非常「口渴的」。' },
+            { en: 'northern', zh: ['北方的 (ㄅㄟˇ ㄈㄤ ㄉㄜ˙)'], mnemonic: 'north (北方) + ern (形容詞字尾)。代表「北方的」。' },
+            { en: 'return', zh: ['返回 (ㄈㄢˇ ㄏㄨㄟˊ)', '歸還 (ㄍㄨㄟ ㄏㄨㄢˊ)'], mnemonic: 're (再次/向後) + turn (轉彎)。向後轉彎走回去，就是「返回」或「歸還」。' },
+            { en: 'cougar', zh: ['美洲獅 (ㄇㄟˇ ㄓㄡ ㄕ)'], mnemonic: '聽起來像 sugar (糖) 加上 c。想像一隻喜歡偷吃糖果的「美洲獅」。' },
+            { en: 'western', zh: ['西方的 (ㄒㄧ ㄈㄤ ㄉㄜ˙)'], mnemonic: 'west (西方) + ern (形容詞字尾)。代表「西方的」。' },
+            { en: 'Virginia', zh: ['維吉尼亞州 (ㄨㄟˊ ㄐㄧˊ ㄋㄧˊ ㄧㄚˋ ㄓㄡ)'], mnemonic: '美國東岸的一個州，以英國「童貞女王」(Virgin Queen) 伊莉莎白一世命名。' },
+            { en: 'forest', zh: ['森林 (ㄙㄣ ㄌㄧㄣˊ)'], mnemonic: 'for (為了) + rest (休息)。這片安靜的「森林」是為了讓人放鬆休息而存在的。' },
+            { en: 'urban', zh: ['都市的 (ㄉㄨ ㄕˋ ㄉㄜ˙)', '城市的 (ㄔㄥˊ ㄕˋ ㄉㄜ˙)'], mnemonic: '字根 urb 代表城市。跟鄉村 (rural) 相對，指繁華「都市的」。' },
+            { en: 'English', zh: ['英文 (ㄧㄥ ㄨㄣˊ)', '英國的 (ㄧㄥ ㄍㄨㄛˊ ㄉㄜ˙)'], mnemonic: 'England (英國) 的語言就是「英文」，記得開頭 E 要大寫喔！' },
+            { en: 'health', zh: ['健康 (ㄐㄧㄢˋ ㄎㄤ)'], mnemonic: 'heal (治癒) + th (名詞字尾)。身體被治癒好、充滿活力的狀態就是「健康」。' },
+            { en: 'February', zh: ['二月 (ㄦˋ ㄩㄝˋ)'], mnemonic: '一年當中天數最短的「二月」，拼字時別忘了中間藏著一個 r (Feb-ru-ary)！' },
+            { en: 'heater', zh: ['暖氣機 (ㄋㄨㄢˇ ㄑㄧˋ ㄐㄧ)', '加熱器 (ㄐㄧㄚ ㄖㄜˋ ㄑㄧˋ)'], mnemonic: 'heat (熱/加熱) + er (機器)。用來發熱取暖的機器就是「暖氣機」或「加熱器」。' },
+            { en: 'farmer', zh: ['農夫 (ㄋㄨㄥˊ ㄈㄨ)'], mnemonic: 'farm (農場) + er (的人)。在農場裡辛勤工作的人就是「農夫」。' },
+            { en: 'heavy', zh: ['重的 (ㄓㄨㄥˋ ㄉㄜ˙)'], mnemonic: '聽起來像 heaven (天堂)。如果行李太「重」，要搬上樓梯簡直像爬天堂一樣累。' },
+            { en: 'entire', zh: ['整個的 (ㄓㄥˇ ㄍㄜˋ ㄉㄜ˙)', '全部的 (ㄑㄩㄢˊ ㄅㄨˋ ㄉㄜ˙)'], mnemonic: 'en + tire (輪胎)。想像一顆完整、沒有破洞的「整個」輪胎。' },
+            { en: 'order', zh: ['命令 (ㄇㄧㄥˋ ㄌㄧㄥˋ)', '點餐 (ㄉㄧㄢˇ ㄘㄢ)', '順序 (ㄕㄨㄣˋ ㄒㄩˋ)'], mnemonic: '在餐廳裡按照「順序」排隊，輪到你時就可以「點餐」，就像下達「命令」一樣。' },
+            { en: 'furniture', zh: ['家具 (ㄐㄧㄚ ㄐㄩˋ)'], mnemonic: 'furnish (佈置) + ture。用來佈置房間的桌子、椅子、沙發等，統稱「家具」（不可數名詞）。' },
+            { en: 'factory', zh: ['工廠 (ㄍㄨㄥ ㄔㄤˇ)'], mnemonic: 'fact (製作) + ory (場所)。大量製作商品的場所就是「工廠」。' },
+            { en: 'function', zh: ['功能 (ㄍㄨㄥ ㄋㄥˊ)', '運作 (ㄩㄣˋ ㄗㄨㄛˋ)'], mnemonic: 'fun (有趣) + ction。這台機器有很多有趣的「功能」，而且「運作」得很順暢。' },
+            { en: 'glossary', zh: ['詞彙表 (ㄘˊ ㄏㄨㄟˋ ㄅㄧㄠˇ)', '字彙表 (ㄗˋ ㄏㄨㄟˋ ㄅㄧㄠˇ)'], mnemonic: 'gloss (註解) + ary (集合)。把書本最後面的生字註解集合起來，就是「詞彙表」。' }
         ];
 
         /* --- 語音朗讀 API --- */
@@ -363,6 +362,7 @@
             document.getElementById('menu-screen').style.display = 'none';
             document.getElementById('exam-screen').style.display = 'block';
             document.getElementById('practice-screen').style.display = 'none';
+            document.getElementById('exam-options').style.display = 'block';
             startGame(words);
         }
 
@@ -524,11 +524,10 @@
             wrongWords = [];
             isWaitingToContinue = false;
             
-            document.getElementById('question').textContent = '請聽發音，拼出單字，並勾選所有正確的中文意思：';
-            document.getElementById('exam-options').style.display = 'block';
             document.getElementById('exam-restart').style.display = 'none';
             document.getElementById('exam-retest').style.display = 'none';
             document.getElementById('wrong-words-summary').style.display = 'none';
+            document.getElementById('question').textContent = '請聽發音，拼出單字，並勾選所有正確的中文意思：';
             
             const answerInput = document.getElementById('exam-answer');
             answerInput.style.display = 'inline-block';
@@ -685,15 +684,16 @@
             if (e.key === 'Enter') checkExamAnswer();
         });
         document.getElementById('exam-restart').addEventListener('click', () => {
+            document.getElementById('exam-options').style.display = 'block';
             startGame(words);
         });
         document.getElementById('exam-retest').addEventListener('click', () => {
             if (wrongWords.length > 0) {
+                document.getElementById('exam-options').style.display = 'block';
                 const retestWords = words.filter(w => wrongWords.some(ww => ww.en === w.en));
                 startGame(retestWords);
             }
         });
-
     </script>
 </body>
 </html>
