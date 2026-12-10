@@ -30,7 +30,7 @@
             max-width: 650px;
             max-height: 90vh;
             position: relative;
-            overflow-y: auto; 
+            overflow-y: auto;
         }
 
         h1 { margin-top: 0; color: #00e676; text-shadow: 0 0 10px rgba(0, 230, 118, 0.3); }
@@ -83,7 +83,7 @@
             display: block;
             width: 80%;
             margin: 20px auto;
-            background-color: #2979ff; 
+            background-color: #2979ff;
             color: white;
             box-shadow: 0 4px 15px rgba(41, 121, 255, 0.4);
         }
@@ -104,11 +104,11 @@
         }
         .exam-input:focus { outline: none; border-color: #00e676; box-shadow: 0 0 10px rgba(0, 230, 118, 0.3); }
         .exam-input:disabled { background-color: #1a1a1a; border-color: #f44336; color: #888; cursor: not-allowed; }
-        
+
         .exam-btn { background-color: #00e676; color: #121212; }
         .exam-btn:hover { background-color: #00c853; }
         .exam-btn-next { background-color: #ff9100; color: #121212; }
-        
+
         /* 選擇題樣式 */
         #exam-options {
             text-align: left;
@@ -147,9 +147,9 @@
             background-color: #2a1b1b;
             line-height: 1.6;
         }
-        
-        #wrong-words-summary { 
-            text-align: left; 
+
+        #wrong-words-summary {
+            text-align: left;
             margin-top: 20px;
             background-color: #1e1e1e;
             padding: 15px;
@@ -161,7 +161,7 @@
 
         /* --- 練習模式樣式 --- */
         #practice-screen { display: none; flex-direction: column; padding: 0; overflow: hidden; }
-        
+
         .practice-fixed-top {
             background-color: #1e1e1e;
             padding: 20px;
@@ -172,20 +172,20 @@
         .top-btn-group { display: flex; gap: 10px; margin-bottom: 10px; }
 
         #practice-list-container {
-            flex-grow: 1; 
-            overflow-y: auto; 
+            flex-grow: 1;
+            overflow-y: auto;
             padding: 10px 20px 20px 20px;
             scrollbar-width: thin;
             scrollbar-color: #555 #1e1e1e;
         }
-        
+
         #practice-list-container::-webkit-scrollbar { width: 8px; }
         #practice-list-container::-webkit-scrollbar-track { background: #1e1e1e; }
         #practice-list-container::-webkit-scrollbar-thumb { background-color: #555; border-radius: 4px; }
 
         .practice-row-container { border-bottom: 1px solid #333; padding: 15px 0; }
         .practice-row { display: flex; justify-content: space-between; align-items: center; }
-        
+
         .col-zh { width: 35%; text-align: left; font-size: 15px; color: #ffeb3b; line-height: 1.4; }
         .col-input { width: 35%; text-align: left; }
         .col-ans { width: 30%; text-align: right; color: #00e676; font-weight: bold; font-size: 18px; }
@@ -201,7 +201,7 @@
         }
         .practice-input.correct { border-color: #00e676; background-color: #14301c; }
         .practice-input.wrong { border-color: #ff1744; background-color: #3b1619; }
-        
+
         .card-btns { display: flex; margin-top: 8px; }
 
         .practice-mnemonic {
@@ -230,7 +230,7 @@
     <!-- 1. 首頁選單 -->
     <div id="menu-screen" class="container">
         <h1>寧寧的英文聽寫多選特訓</h1>
-        <p style="color: #aaa;">暗色特仕版（共 20 題）</p>
+        <p style="color: #aaa;">暗色特仕版（共 18 個單字）</p>
         <button class="menu-btn" onclick="goToExam()">
             <span class="ruby-text">ㄎㄞ ㄕˇ ㄎㄠˇ ㄕˋ</span>
             開始考試
@@ -247,13 +247,13 @@
         <div id="question" style="font-size: 18px; margin: 10px 0; color: #b3e5fc;">
             請聽發音，拼出單字，並勾選所有正確的中文意思：
         </div>
-        
+
         <div id="question-number" style="color:#ffeb3b; font-size:18px; margin-bottom:10px;"></div>
 
         <button id="exam-speak-btn" class="small-btn" onclick="speakCurrentExamWord()" style="margin-bottom: 15px; font-size: 15px; padding: 8px 16px;">🔊 聽發音提示</button><br>
-        
+
         <input type="text" id="exam-answer" class="exam-input" placeholder="1. 輸入英文拼寫 (大小寫皆可)" autocomplete="off">
-        
+
         <div id="exam-options">
             <!-- 選擇題選項會動態產生在這裡 -->
         </div>
@@ -261,10 +261,10 @@
         <button id="exam-submit" class="exam-btn">提交</button>
         <div id="exam-result" style="font-size: 18px; margin-top: 15px; font-weight: bold; line-height: 1.5;"></div>
         <div id="mnemonic" style="display: none;"></div>
-        <div id="score" style="font-size: 18px; margin-top: 20px; color: #aaa;">分數: 0 / 0</div>
-        
+        <div id="score" style="font-size: 18px; margin-top: 20px; color: #aaa;">目前總分: 0</div>
+
         <div id="wrong-words-summary" style="display: none;"></div>
-        
+
         <button id="exam-restart" class="exam-btn" style="display: none; margin-top: 20px;">重新開始</button>
         <button id="exam-retest" class="exam-btn" style="display: none; background-color: #2979ff; margin-top: 20px;">重測錯題</button>
         <button class="menu-btn" style="background-color:#546e7a; width: 60%; margin-top: 20px;" onclick="goHome()">回首頁</button>
@@ -293,26 +293,24 @@
 
     <script>
         const words = [
-            { en: 'frightful', zh: ['可怕的 (ㄎㄜˇ ㄆㄚˋ ㄉㄜ˙)', '驚人的 (ㄐㄧㄥ ㄖㄣˊ ㄉㄜ˙)'], mnemonic: 'fright (驚嚇) + ful (充滿的)。充滿驚嚇的感覺，就是「可怕的」或「驚人的」。' },
-            { en: 'plunge', zh: ['跳入 (ㄊㄧㄠˋ ㄖㄨˋ)', '驟降 (ㄗㄡˋ ㄐㄧㄤˋ)'], mnemonic: '聽起來像 plug (拔掉塞子)。把浴缸塞子拔掉後，水位就會急速「驟降」，像「跳入」水管一樣。' },
-            { en: 'serve up', zh: ['端上 (ㄉㄨㄢ ㄕㄤˋ)', '提供 (ㄊㄧˊ ㄍㄨㄥ)'], mnemonic: 'serve (上菜/服務) + up (端起來)。服務生把熱騰騰的餐點端起來，就是「端上」或「提供」。' },
-            { en: 'noisy', zh: ['吵鬧的 (ㄔㄠˇ ㄋㄠˋ ㄉㄜ˙)'], mnemonic: 'noise (噪音) 去掉 e 加上 y。充滿噪音的地方就是「吵鬧的」。' },
-            { en: 'tourist', zh: ['觀光客 (ㄍㄨㄢ ㄍㄨㄤ ㄎㄜˋ)', '遊客 (ㄧㄡˊ ㄎㄜˋ)'], mnemonic: 'tour (旅遊) + ist (人)。到處去旅遊的人就是「觀光客」或「遊客」。' },
-            { en: 'amazing', zh: ['令人驚奇的 (ㄌㄧㄥˋ ㄖㄣˊ ㄐㄧㄥ ㄑㄧˊ ㄉㄜ˙)', '了不起的 (ㄌㄧㄠˇ ㄅㄨˋ ㄑㄧˇ ㄉㄜ˙)'], mnemonic: 'a + maze (迷宮) + ing。走進一座壯觀的大迷宮裡，會讓人覺得非常「令人驚奇的」。' },
-            { en: 'thoughtful', zh: ['體貼的 (ㄊㄧˇ ㄊㄧㄝ ㄉㄜ˙)', '深思熟慮的 (ㄕㄣ ㄙ ㄕㄨˊ ㄌㄩˋ ㄉㄜ˙)'], mnemonic: 'thought (想法) + ful (充滿的)。心裡總是想著別人，就是「體貼的」或「深思熟慮的」。' },
-            { en: 'port', zh: ['港口 (ㄍㄤˇ ㄎㄡˇ)'], mnemonic: 'port 有「運送」的意思（如 import 進口、export 出口）。船隻載運貨物進出的地方就是「港口」。' },
-            { en: 'continue', zh: ['繼續 (ㄐㄧˋ ㄒㄩˋ)'], mnemonic: 'con (一起) + tin (保持) + ue。把事情連在一起保持做下去，就是「繼續」。' },
-            { en: 'pronouns', zh: ['代名詞 (ㄉㄞˋ ㄇㄧㄥˊ ㄘˊ)'], mnemonic: 'pro (代替) + nouns (名詞)。用來代替名詞的字（例如 he、she、it），就是「代名詞」。' },
-            { en: 'lodge', zh: ['小屋 (ㄒㄧㄠˇ ㄨ)', '寄宿 (ㄐㄧˋ ㄙㄨˋ)'], mnemonic: '聽起來像 log (原木)。在森林裡用原木蓋起來、可以讓旅人「寄宿」的房子就是「小屋」。' },
-            { en: 'landform', zh: ['地形 (ㄉㄧˋ ㄒㄧㄥˊ)'], mnemonic: 'land (陸地) + form (形狀)。陸地表面所形成的各種形狀（如山脈、平原），就是「地形」。' },
-            { en: 'attic', zh: ['閣樓 (ㄍㄜˊ ㄌㄡˊ)'], mnemonic: 'at (在) + tic (想像滴答響的舊時鐘)。房子最頂端、屋頂正下方常放舊東西的空間就是「閣樓」。' },
-            { en: 'soldier', zh: ['士兵 (ㄕˋ ㄅㄧㄥ)', '軍人 (ㄐㄩㄣ ㄖㄣˊ)'], mnemonic: '字首 sold 來自古羅馬發給軍人的薪水 (solidus)。領軍餉保衛國家的人就是「士兵」。' },
-            { en: 'mild', zh: ['溫和的 (ㄨㄣ ㄏㄜˊ ㄉㄜ˙)', '輕微的 (ㄑㄧㄥ ㄨㄟˊ ㄉㄜ˙)'], mnemonic: '和 wild (狂野的) 只差第一個字母！把 w 倒過來變成 m，狂野的性格就變成「溫和的」了。' },
-            { en: 'spotless', zh: ['一塵不染的 (ㄧ ㄔㄣˊ ㄅㄨˋ ㄖㄢˇ ㄉㄜ˙)', '無污點的 (ㄨˊ ㄨ ㄉㄧㄢˇ ㄉㄜ˙)'], mnemonic: 'spot (污點) + less (沒有)。連一點污點都沒有，就是「一塵不染的」。' },
-            { en: 'design', zh: ['設計 (ㄕㄜˋ ㄐㄧˋ)'], mnemonic: 'de (向下) + sign (標記/畫圖)。在紙上畫下標記與草圖，就是在進行「設計」。' },
-            { en: 'disagree', zh: ['不同意 (ㄅㄨˋ ㄊㄨㄥˊ ㄧˋ)'], mnemonic: 'dis (否定/不) + agree (同意)。不表示同意，就是「不同意」。' },
-            { en: 'patch', zh: ['補丁 (ㄅㄨˇ ㄉㄧㄥ)', '修補 (ㄒㄧㄡ ㄅㄨˇ)', '一小塊地 (ㄧ ㄒㄧㄠˇ ㄎㄨㄞˋ ㄉㄧˋ)'], mnemonic: '聽起來像 match (配對)。衣服破洞時，找一塊相配的布縫上去當「補丁」來「修補」。' },
-            { en: 'volunteer', zh: ['志工 (ㄓˋ ㄍㄨㄥ)', '自願 (ㄗˋ ㄩㄢˋ)'], mnemonic: 'volunt (意願) + eer (人)。憑著自己意願主動幫忙的人就是「志工」，也可當「自願」解。' }
+            { en: 'organization', zh: ['組織 (ㄗㄨˇ ㄓ)', '機構 (ㄐㄧ ㄍㄡˋ)'], mnemonic: 'organ (器官) + ize + ation。就像身體裡各種器官 (organ) 分工合作一樣，人們聚集起來分工合作就形成了一個「組織」或「機構」。' },
+            { en: 'misery', zh: ['痛苦 (ㄊㄨㄥˋ ㄎㄨˇ)', '悲慘 (ㄅㄟ ㄘㄢˇ)'], mnemonic: '聽起來像 miss (想念/錯過) + sorry (遺憾)。錯過了重要的人又感到遺憾，心裡一定非常「痛苦」與「悲慘」。' },
+            { en: 'widen', zh: ['變寬 (ㄅㄧㄢˋ ㄎㄨㄢ)', '加寬 (ㄐㄧㄚ ㄎㄨㄢ)'], mnemonic: 'wide (寬的) + en (使變成...)。讓一條路變得更寬 (wide)，就是「變寬」或「加寬」。' },
+            { en: 'disappoint', zh: ['使失望 (ㄕˇ ㄕ ㄨㄤˋ)'], mnemonic: 'dis (不/取消) + appoint (指派/約定)。原本約定好 (appoint) 的事情突然取消 (dis) 了，真的讓人很「失望」。' },
+            { en: 'puzzle', zh: ['拼圖 (ㄆㄧㄣ ㄊㄨˊ)', '難題 (ㄋㄢˊ ㄊㄧˊ)', '使困惑 (ㄕˇ ㄎㄨㄣˋ ㄏㄨㄛˋ)'], mnemonic: '想像你在玩一幅一千片的「拼圖」(puzzle)，怎麼拼都拼不出來，變成一個讓人很「困惑」的「難題」。' },
+            { en: 'argue', zh: ['爭論 (ㄓㄥ ㄌㄨㄣˋ)', '吵架 (ㄔㄠˇ ㄐㄧㄚˋ)'], mnemonic: '諧音像「阿公 (ar-gue)」。想像兩位阿公在下棋時意見不合，大聲地「爭論」和「吵架」起來。' },
+            { en: 'refuse', zh: ['拒絕 (ㄐㄩˋ ㄐㄩㄝˊ)'], mnemonic: 're (回/反) + fuse (熔化/結合)。把東西退回去、不願意結合在一起，就是「拒絕」。' },
+            { en: 'calves', zh: ['小牛們 (ㄒㄧㄠˇ ㄋㄧㄡˊ ㄇㄣ˙)', '小腿肚 (ㄒㄧㄠˇ ㄊㄨㄟˇ ㄉㄨˋ)'], mnemonic: 'calf (小牛 / 小腿肚) 的複數形（去 f 改 ves）。想像草地上有一群「小牛們」在奔跑，跑久了「小腿肚」會很痠喔！' },
+            { en: 'sure', zh: ['確定的 (ㄑㄩㄝˋ ㄉㄧㄥˋ ㄉㄜ˙)', '當然 (ㄉㄤ ㄖㄢˊ)'], mnemonic: '與 secure (安全的/穩固的) 同源。事情非常穩固可靠，所以你心裡非常「確定」，回答「當然」沒問題！' },
+            { en: 'match', zh: ['比賽 (ㄅㄧˇ ㄙㄞˋ)', '火柴 (ㄏㄨㄛˇ ㄔㄞˊ)', '相配 (ㄒㄧㄤ ㄆㄟˋ)'], mnemonic: '想像一場精彩的球類「比賽」(match)，兩支實力「相配」的隊伍打得像點燃「火柴」一樣火熱！' },
+            { en: 'clutch', zh: ['緊抓 (ㄐㄧㄣˇ ㄓㄨㄚ)', '離合器 (ㄌㄧˊ ㄏㄜˊ ㄑㄧˋ)'], mnemonic: '聽起來像 catch (抓住) + l。比 catch 更用力地抓住就是「緊抓」，汽車裡緊緊咬合傳動軸的零件也叫「離合器」。' },
+            { en: 'control', zh: ['控制 (ㄎㄨㄥˋ ㄓˋ)', '管理 (ㄍㄨㄢˇ ㄌㄧˇ)'], mnemonic: '手握遙控器 (remote control)，就能輕鬆「控制」和「管理」電視機。' },
+            { en: 'address', zh: ['地址 (ㄉㄧˋ ㄓˇ)', '演說 (ㄧㄢˇ ㄕㄨㄛ)', '處理 (ㄔㄨˇ ㄌㄧˇ)'], mnemonic: 'ad (朝向) + dress (整理/對準)。寫信要對準收件人的「地址」，上台對著大家說話是「演說」，直接面對問題就是「處理」。' },
+            { en: 'pour', zh: ['傾倒 (ㄑㄧㄥ ㄉㄠˋ)', '倒出 (ㄉㄠˋ ㄔㄨ)'], mnemonic: '聽起來像 poor (可憐的) 或「潑」。不小心把水「倒出」來潑濕了桌子，真是太可憐了。' },
+            { en: 'draft', zh: ['草稿 (ㄘㄠˇ ㄍㄠˇ)', '氣流 (ㄑㄧˋ ㄌㄧㄡˊ)', '徵兵 (ㄓㄥ ㄅㄧㄥ)'], mnemonic: '與 draw (畫/拉) 相關。先隨手畫出來的初步文章是「草稿」；拉進來的冷風是「氣流」，拉進軍隊就是「徵兵」。' },
+            { en: 'jewel', zh: ['寶石 (ㄅㄠˇ ㄕˊ)', '珠寶 (ㄓㄨ ㄅㄠˇ)'], mnemonic: '聽起來像「珠兒 (ju-el)」。閃閃發亮的「珠寶」和「寶石」就像一顆顆珍貴的珠兒。' },
+            { en: 'eastern', zh: ['東方的 (ㄉㄨㄥ ㄈㄤ ㄉㄜ˙)', '東部的 (ㄉㄨㄥ ㄅㄨˋ ㄉㄜ˙)'], mnemonic: 'east (東方) + ern (表示方向的字尾)。合起來就是「東方的」或「東部的」。' },
+            { en: 'balance', zh: ['平衡 (ㄆㄧㄥˊ ㄏㄥˊ)', '餘額 (ㄩˊ ㄜˊ)'], mnemonic: 'ba (bi，兩個) + lance (秤盤)。天平兩邊的秤盤一樣重就是「平衡」，帳本收支相抵後剩下的就是「餘額」。' }
         ];
 
         /* --- 語音朗讀 API --- */
@@ -322,6 +320,8 @@
                 const utterance = new SpeechSynthesisUtterance(word);
                 utterance.lang = 'en-US';
                 window.speechSynthesis.speak(utterance);
+            } else {
+                alert("很抱歉，您的瀏覽器目前不支援語音朗讀功能。");
             }
         }
 
@@ -344,7 +344,7 @@
         function goHome() {
             document.getElementById('menu-screen').style.display = 'block';
             document.getElementById('exam-screen').style.display = 'none';
-            document.getElementById('practice-screen').style.display = 'none'; 
+            document.getElementById('practice-screen').style.display = 'none';
         }
 
         function goToExam() {
@@ -357,7 +357,7 @@
         function goToPractice() {
             document.getElementById('menu-screen').style.display = 'none';
             document.getElementById('exam-screen').style.display = 'none';
-            document.getElementById('practice-screen').style.display = 'flex'; 
+            document.getElementById('practice-screen').style.display = 'flex';
             renderPracticeList();
             resetPracticeState();
         }
@@ -407,7 +407,7 @@
             const ansEl = document.getElementById(`ans-${index}`);
             const inputEl = document.getElementById(`p-input-${index}`);
             const mnemonicEl = document.getElementById(`p-mnemonic-${index}`);
-            
+
             if (ansEl.style.display === 'block') {
                 ansEl.style.display = 'none';
                 mnemonicEl.style.display = 'none';
@@ -439,14 +439,14 @@
                 btn.innerHTML = '隱藏所有答案';
                 btn.style.backgroundColor = '#00e676';
                 btn.style.color = '#121212';
-                
+
                 answers.forEach(el => el.style.display = 'block');
 
                 inputs.forEach((input, index) => {
                     const userWord = input.value.trim().toLowerCase();
                     const correctWord = words[index].en.toLowerCase();
                     const mnemonicDiv = document.getElementById(`p-mnemonic-${index}`);
-                    
+
                     if (userWord === correctWord) {
                         input.classList.add('correct');
                         input.classList.remove('wrong');
@@ -454,14 +454,14 @@
                     } else {
                         input.classList.add('wrong');
                         input.classList.remove('correct');
-                        mnemonicDiv.style.display = 'block'; 
+                        mnemonicDiv.style.display = 'block';
                     }
                 });
             } else {
                 btn.innerHTML = '顯示所有答案 / 批改';
                 btn.style.backgroundColor = '#ff1744';
                 btn.style.color = '#fff';
-                
+
                 answers.forEach(el => el.style.display = 'none');
                 words.forEach((_, index) => {
                     document.getElementById(`p-mnemonic-${index}`).style.display = 'none';
@@ -482,14 +482,14 @@
         function generateOptions(correctZhs, currentEn) {
             let options = [...correctZhs];
             let allOtherZhs = [];
-            
+
             words.forEach(w => {
                 if (w.en !== currentEn) {
                     allOtherZhs.push(...w.zh);
                 }
             });
             shuffle(allOtherZhs);
-            
+
             let targetCount = Math.max(4, correctZhs.length + 1);
             while (options.length < targetCount && allOtherZhs.length > 0) {
                 let distractor = allOtherZhs.pop();
@@ -503,7 +503,7 @@
 
         function startGame(wordList) {
             let listToUse = wordList && Array.isArray(wordList) && wordList.length > 0 ? wordList : words;
-            
+
             questions = [...listToUse];
             totalQuestions = questions.length;
             shuffle(questions);
@@ -511,23 +511,23 @@
             score = 0;
             wrongWords = [];
             isWaitingToContinue = false;
-            
+
             document.getElementById('question').textContent = '請聽發音，拼出單字，並勾選所有正確的中文意思：';
             document.getElementById('exam-speak-btn').style.display = 'inline-block';
             document.getElementById('exam-options').style.display = 'block';
             document.getElementById('exam-restart').style.display = 'none';
             document.getElementById('exam-retest').style.display = 'none';
             document.getElementById('wrong-words-summary').style.display = 'none';
-            
+
             const answerInput = document.getElementById('exam-answer');
             answerInput.style.display = 'inline-block';
             answerInput.disabled = false;
-            
+
             const submitBtn = document.getElementById('exam-submit');
             submitBtn.style.display = 'inline-block';
             submitBtn.textContent = '提交';
             submitBtn.className = 'exam-btn';
-            
+
             document.getElementById('mnemonic').style.display = 'none';
             nextQuestion();
         }
@@ -537,37 +537,37 @@
                 endGame();
                 return;
             }
-            
+
             const q = questions[currentQuestion];
-            if (!q) return; 
+            if (!q) return;
 
             document.getElementById('mnemonic').style.display = 'none';
             isWaitingToContinue = false;
-            
+
             const submitBtn = document.getElementById('exam-submit');
             submitBtn.textContent = '提交';
             submitBtn.className = 'exam-btn';
-            
+
             const answerInput = document.getElementById('exam-answer');
-            answerInput.disabled = false; 
+            answerInput.disabled = false;
             answerInput.value = '';
-            
+
             document.getElementById('question-number').textContent = `第 ${currentQuestion + 1} 題 / 共 ${totalQuestions} 題`;
             document.getElementById('exam-result').textContent = '';
-            
+
             const optionsDiv = document.getElementById('exam-options');
             optionsDiv.innerHTML = '<div style="color:#aaa; font-size:14px; margin-bottom:10px;">2. 請勾選所有正確的意思 (可能不只一個)：</div>';
             const options = generateOptions(q.zh, q.en);
-            options.forEach((opt) => {
+            options.forEach(opt => {
                 optionsDiv.innerHTML += `
                     <label class="exam-checkbox-label">
                         <input type="checkbox" value="${opt}" class="exam-checkbox"> ${opt}
                     </label>
                 `;
             });
-            
+
             updateScore();
-            
+
             setTimeout(() => { speakCurrentExamWord(); }, 300);
             setTimeout(() => { answerInput.focus(); }, 100);
         }
@@ -584,11 +584,11 @@
             const q = questions[currentQuestion];
             const correctAnswer = q.en.toLowerCase();
             const submitBtn = document.getElementById('exam-submit');
-            
+
             const checkboxes = document.querySelectorAll('.exam-checkbox');
             const selectedOptions = Array.from(checkboxes).filter(cb => cb.checked).map(cb => cb.value);
             const correctZhs = q.zh;
-            
+
             const isSpellingCorrect = userAnswer === correctAnswer;
             const isMeaningCorrect = selectedOptions.length === correctZhs.length && correctZhs.every(zh => selectedOptions.includes(zh));
 
@@ -596,16 +596,16 @@
                 score++;
                 document.getElementById('exam-result').textContent = '✅ 拼寫與意思完全正確！';
                 document.getElementById('exam-result').style.color = '#00e676';
-                
+
                 setTimeout(() => {
                     currentQuestion++;
                     nextQuestion();
                 }, 1000);
             } else {
-                answerInput.disabled = true; 
+                answerInput.disabled = true;
                 checkboxes.forEach(cb => cb.disabled = true);
                 isWaitingToContinue = true;
-                
+
                 let errorMsg = '❌ 錯誤。<br>';
                 if (!isSpellingCorrect) {
                     errorMsg += `正確拼寫是：<span style="color:#fff;">${q.en}</span><br>`;
@@ -613,17 +613,17 @@
                 if (!isMeaningCorrect) {
                     errorMsg += `正確意思是：<span style="color:#fff;">${correctZhs.join(' / ')}</span>`;
                 }
-                
+
                 document.getElementById('exam-result').innerHTML = errorMsg;
                 document.getElementById('exam-result').style.color = '#ff1744';
-                
+
                 const mnemonicEl = document.getElementById('mnemonic');
                 mnemonicEl.innerHTML = `
                     <div style="font-size: 18px; margin-bottom: 10px;">💡 <b>記憶提示：</b><br>${q.mnemonic}</div>
                     <button class="tts-btn" onclick="speakWord('${q.en}')">🔊 唸出正確單字</button>
                 `;
                 mnemonicEl.style.display = 'block';
-                
+
                 submitBtn.textContent = '下一題 ⏭';
                 submitBtn.className = 'exam-btn exam-btn-next';
                 wrongWords.push({ zh: q.zh.join(' / '), en: q.en, user: userAnswer, selectedZh: selectedOptions.join(' / ') });
@@ -640,14 +640,15 @@
             document.getElementById('question').textContent = '🎯 測驗結束！';
             document.getElementById('question-number').textContent = '';
             document.getElementById('exam-speak-btn').style.display = 'none';
+
             document.getElementById('exam-answer').style.display = 'none';
             document.getElementById('exam-options').style.display = 'none';
             document.getElementById('exam-submit').style.display = 'none';
-            
+
             document.getElementById('exam-result').textContent = `你的最終分數：${score} / ${totalQuestions}`;
             document.getElementById('exam-result').style.color = '#00e676';
             document.getElementById('score').textContent = '';
-            
+
             const summaryDiv = document.getElementById('wrong-words-summary');
             if (score === totalQuestions) {
                 summaryDiv.innerHTML = '<h3 style="color:#00e676; margin:0;">🎉 太棒了！拼寫與中文全對，完美過關！</h3>';
@@ -680,7 +681,6 @@
                 startGame(retestWords);
             }
         });
-
     </script>
 </body>
 </html>
