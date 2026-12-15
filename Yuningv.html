@@ -230,7 +230,7 @@
     <!-- 1. 首頁選單 -->
     <div id="menu-screen" class="container">
         <h1>寧寧的英文聽寫多選特訓</h1>
-        <p style="color: #aaa;">共 32 個精選單字</p>
+        <p style="color: #aaa;">暗色特仕版（共 31 題）</p>
         <button class="menu-btn" onclick="goToExam()">
             <span class="ruby-text">ㄎㄞ ㄕˇ ㄎㄠˇ ㄕˋ</span>
             開始考試
@@ -292,39 +292,39 @@
     </div>
 
     <script>
+        // 31 個新單字，zh 為陣列以支援多選題
         const words = [
-            { en: 'compare', zh: ['比較 (ㄅㄧˇ ㄐㄧㄠˋ)', '比喻 (ㄅㄧˇ ㄩˋ)'], mnemonic: 'com (一起) + pare (配對/相等)。把兩個東西放在一起配對看看，就是「比較」。' },
-            { en: 'feature', zh: ['特徵 (ㄊㄜˋ ㄓㄥ)', '特色 (ㄊㄜˋ ㄙㄜˋ)'], mnemonic: '聽起來像 future (未來)。這台手機有很多充滿未來感的新「特色」與「特徵」。' },
-            { en: 'below', zh: ['在...下面 (ㄗㄞˋ...ㄒㄧㄚˋ ㄇㄧㄢˋ)'], mnemonic: 'be + low (低的)。在很低的位置，也就是「在...下面」。' },
-            { en: 'interview', zh: ['面試 (ㄇㄧㄢˋ ㄕˋ)', '採訪 (ㄘㄞˇ ㄈㄤˇ)'], mnemonic: 'inter (互相) + view (看)。兩個人面對面互相觀看、交談，就是「面試」或「採訪」。' },
-            { en: 'title', zh: ['標題 (ㄅㄧㄠ ㄊㄧˊ)', '頭銜 (ㄊㄡˊ ㄒㄧㄢˊ)'], mnemonic: '聽起來像 tie (領帶) + tle。戴上領帶的大人物通常有很厲害的「頭銜」，文章開頭則有「標題」。' },
-            { en: 'apartment', zh: ['公寓 (ㄍㄨㄥ ㄩˋ)'], mnemonic: 'a + part (部分) + ment。一棟大樓被隔成很多小部分分開住，就是「公寓」。' },
-            { en: 'discover', zh: ['發現 (ㄈㄚ ㄒㄧㄢˋ)'], mnemonic: 'dis (移除) + cover (蓋子)。把蓋子掀開來，就會「發現」裡面的秘密。' },
-            { en: 'confirm', zh: ['確認 (ㄑㄩㄝˋ ㄖㄣˋ)', '證實 (ㄓㄥˋ ㄕˊ)'], mnemonic: 'con (完全) + firm (堅定/穩固)。讓事情變得完全穩固無誤，就是「確認」或「證實」。' },
-            { en: 'alligator', zh: ['短吻鱷 (ㄉㄨㄢˇ ㄨㄣˇ ㄜˋ)', '鱷魚 (ㄜˋ ㄩˊ)'], mnemonic: '想像它張開大嘴把 all (全部) 東西都一口吃掉 (ate -> gator)，就是兇猛的「短吻鱷」。' },
-            { en: 'purple', zh: ['紫色 (ㄗˇ ㄙㄜˋ)', '紫色的 (ㄗˇ ㄙㄜˋ ㄉㄜ˙)'], mnemonic: '聽起來像 people (人們)。以前只有皇室的人們才能穿「紫色」的衣服。' },
-            { en: 'Arkansas', zh: ['阿肯色州 (ㄚ ㄎㄣˇ ㄙㄜˋ ㄓㄡ)'], mnemonic: 'Ar + Kansas (堪薩斯州)。美國的一個州，特別注意字尾的 s 不發音喔！' },
-            { en: 'fern', zh: ['蕨類植物 (ㄐㄩㄝˊ ㄌㄟˋ ㄓˊ ㄨˋ)'], mnemonic: '聽起來像 fur (毛皮)。有些「蕨類植物」剛長出來的捲曲嫩芽上毛茸茸的，很像毛皮。' },
-            { en: 'thirsty', zh: ['口渴的 (ㄎㄡˇ ㄎㄜˇ ㄉㄜ˙)'], mnemonic: '聽起來像 thirty (三十)。一次跑了三十公里，一定會覺得非常「口渴的」。' },
-            { en: 'northern', zh: ['北方的 (ㄅㄟˇ ㄈㄤ ㄉㄜ˙)'], mnemonic: 'north (北方) + ern (形容詞字尾)。代表「北方的」。' },
-            { en: 'return', zh: ['返回 (ㄈㄢˇ ㄏㄨㄟˊ)', '歸還 (ㄍㄨㄟ ㄏㄨㄢˊ)'], mnemonic: 're (再次/向後) + turn (轉彎)。向後轉彎走回去，就是「返回」或「歸還」。' },
-            { en: 'cougar', zh: ['美洲獅 (ㄇㄟˇ ㄓㄡ ㄕ)'], mnemonic: '聽起來像 sugar (糖) 加上 c。想像一隻喜歡偷吃糖果的「美洲獅」。' },
-            { en: 'western', zh: ['西方的 (ㄒㄧ ㄈㄤ ㄉㄜ˙)'], mnemonic: 'west (西方) + ern (形容詞字尾)。代表「西方的」。' },
-            { en: 'Virginia', zh: ['維吉尼亞州 (ㄨㄟˊ ㄐㄧˊ ㄋㄧˊ ㄧㄚˋ ㄓㄡ)'], mnemonic: '美國東岸的一個州，以英國「童貞女王」(Virgin Queen) 伊莉莎白一世命名。' },
-            { en: 'forest', zh: ['森林 (ㄙㄣ ㄌㄧㄣˊ)'], mnemonic: 'for (為了) + rest (休息)。這片安靜的「森林」是為了讓人放鬆休息而存在的。' },
-            { en: 'urban', zh: ['都市的 (ㄉㄨ ㄕˋ ㄉㄜ˙)', '城市的 (ㄔㄥˊ ㄕˋ ㄉㄜ˙)'], mnemonic: '字根 urb 代表城市。跟鄉村 (rural) 相對，指繁華「都市的」。' },
-            { en: 'English', zh: ['英文 (ㄧㄥ ㄨㄣˊ)', '英國的 (ㄧㄥ ㄍㄨㄛˊ ㄉㄜ˙)'], mnemonic: 'England (英國) 的語言就是「英文」，記得開頭 E 要大寫喔！' },
-            { en: 'health', zh: ['健康 (ㄐㄧㄢˋ ㄎㄤ)'], mnemonic: 'heal (治癒) + th (名詞字尾)。身體被治癒好、充滿活力的狀態就是「健康」。' },
-            { en: 'February', zh: ['二月 (ㄦˋ ㄩㄝˋ)'], mnemonic: '一年當中天數最短的「二月」，拼字時別忘了中間藏著一個 r (Feb-ru-ary)！' },
-            { en: 'heater', zh: ['暖氣機 (ㄋㄨㄢˇ ㄑㄧˋ ㄐㄧ)', '加熱器 (ㄐㄧㄚ ㄖㄜˋ ㄑㄧˋ)'], mnemonic: 'heat (熱/加熱) + er (機器)。用來發熱取暖的機器就是「暖氣機」或「加熱器」。' },
-            { en: 'farmer', zh: ['農夫 (ㄋㄨㄥˊ ㄈㄨ)'], mnemonic: 'farm (農場) + er (的人)。在農場裡辛勤工作的人就是「農夫」。' },
-            { en: 'heavy', zh: ['重的 (ㄓㄨㄥˋ ㄉㄜ˙)'], mnemonic: '聽起來像 heaven (天堂)。如果行李太「重」，要搬上樓梯簡直像爬天堂一樣累。' },
-            { en: 'entire', zh: ['整個的 (ㄓㄥˇ ㄍㄜˋ ㄉㄜ˙)', '全部的 (ㄑㄩㄢˊ ㄅㄨˋ ㄉㄜ˙)'], mnemonic: 'en + tire (輪胎)。想像一顆完整、沒有破洞的「整個」輪胎。' },
-            { en: 'order', zh: ['命令 (ㄇㄧㄥˋ ㄌㄧㄥˋ)', '點餐 (ㄉㄧㄢˇ ㄘㄢ)', '順序 (ㄕㄨㄣˋ ㄒㄩˋ)'], mnemonic: '在餐廳裡按照「順序」排隊，輪到你時就可以「點餐」，就像下達「命令」一樣。' },
-            { en: 'furniture', zh: ['家具 (ㄐㄧㄚ ㄐㄩˋ)'], mnemonic: 'furnish (佈置) + ture。用來佈置房間的桌子、椅子、沙發等，統稱「家具」（不可數名詞）。' },
-            { en: 'factory', zh: ['工廠 (ㄍㄨㄥ ㄔㄤˇ)'], mnemonic: 'fact (製作) + ory (場所)。大量製作商品的場所就是「工廠」。' },
-            { en: 'function', zh: ['功能 (ㄍㄨㄥ ㄋㄥˊ)', '運作 (ㄩㄣˋ ㄗㄨㄛˋ)'], mnemonic: 'fun (有趣) + ction。這台機器有很多有趣的「功能」，而且「運作」得很順暢。' },
-            { en: 'glossary', zh: ['詞彙表 (ㄘˊ ㄏㄨㄟˋ ㄅㄧㄠˇ)', '字彙表 (ㄗˋ ㄏㄨㄟˋ ㄅㄧㄠˇ)'], mnemonic: 'gloss (註解) + ary (集合)。把書本最後面的生字註解集合起來，就是「詞彙表」。' }
+            { en: 'possessive', zh: ['所有格的 (ㄙㄨㄛˇ ㄧㄡˇ ㄍㄜˊ ㄉㄜ˙)', '佔有慾強的 (ㄓㄢˋ ㄧㄡˇ ㄩˋ ㄑㄧㄤˊ ㄉㄜ˙)'], mnemonic: 'possess (擁有) + ive (的)。很想要「擁有」一切，就是佔有慾強的、所有格的。' },
+            { en: 'adjective', zh: ['形容詞 (ㄒㄧㄥˊ ㄖㄨㄥˊ ㄘˊ)'], mnemonic: 'ad (加上) + ject (投擲) + ive。把描述「加在」名詞旁邊的字，就是形容詞。' },
+            { en: 'owner', zh: ['擁有者 (ㄩㄥ ㄧㄡˇ ㄓㄜˇ)', '主人 (ㄓㄨˇ ㄖㄣˊ)'], mnemonic: 'own (擁有) + er (的人)。擁有這件東西的人就是擁有者或主人。' },
+            { en: 'identify', zh: ['辨認 (ㄅㄧㄢˋ ㄖㄣˋ)', '認出 (ㄖㄣˋ ㄔㄨ)'], mnemonic: 'ID (身分證) + entify (動詞字尾)。看身分證 (ID) 來「辨認」出你是誰。' },
+            { en: 'aught', zh: ['任何事物 (ㄖㄣˋ ㄏㄜˊ ㄕˋ ㄨˋ)', '零 (ㄌㄧㄥˊ)'], mnemonic: '跟 ought (應該) 很像，把 o 換成 a (anything 的 a)，代表「任何事物」或「零」。' },
+            { en: 'bought', zh: ['買的過去式 (ㄇㄞˇ ㄉㄜ˙ ㄍㄨㄛˋ ㄑㄩˋ ㄕˋ)'], mnemonic: 'buy (買) 的過去式。字首一樣是 b，想像我昨天「買」了一個包 (b)。' },
+            { en: 'caught', zh: ['抓住的過去式 (ㄓㄨㄚ ㄓㄨˋ ㄉㄜ˙ ㄍㄨㄛˋ ㄑㄩˋ ㄕˋ)'], mnemonic: 'catch (抓住) 的過去式。字首一樣是 ca，抓 (catch) 住了就變成 caught。' },
+            { en: 'brought', zh: ['帶來的過去式 (ㄉㄞˋ ㄌㄞˊ ㄉㄜ˙ ㄍㄨㄛˋ ㄑㄩˋ ㄕˋ)'], mnemonic: 'bring (帶來) 的過去式。注意裡面有 r（跟 bring 一樣有 r），才不會跟 bought (買) 搞混喔！' },
+            { en: 'daughter', zh: ['女兒 (ㄋㄩˇ ㄦˊ)'], mnemonic: 'd + aughter。想像爸爸 (Dad) 牽著他的「女兒」(daughter)。' },
+            { en: 'cough', zh: ['咳嗽 (ㄎㄜˊ ㄙㄡˋ)'], mnemonic: '發音像「咳夫」。感冒了，一直「咳嗽」。' },
+            { en: 'distraught', zh: ['心煩意亂的 (ㄒㄧㄣ ㄈㄢˊ ㄧˋ ㄌㄨㄢˋ ㄉㄜ˙)', '非常焦慮的 (ㄈㄟ ㄔㄤˊ ㄐㄧㄠ ㄌㄩˋ ㄉㄜ˙)'], mnemonic: 'dis (分開) + traught (拉扯)。心被拉扯得四分五裂，當然會「心煩意亂、非常焦慮」。' },
+            { en: 'fought', zh: ['打架的過去式 (ㄉㄚˇ ㄐㄧㄚˋ ㄉㄜ˙ ㄍㄨㄛˋ ㄑㄩˋ ㄕˋ)', '戰鬥的過去式 (ㄓㄢˋ ㄉㄡˋ ㄉㄜ˙ ㄍㄨㄛˋ ㄑㄩˋ ㄕˋ)'], mnemonic: 'fight (打架/戰鬥) 的過去式。字首一樣是 f，昨天跟怪獸「戰鬥」過了。' },
+            { en: 'fraught', zh: ['充滿憂慮的 (ㄔㄨㄥ ㄇㄢˇ ㄧㄡ ㄌㄩˋ ㄉㄜ˙)', '伴隨風險的 (ㄅㄢˋ ㄙㄨㄟˊ ㄈㄥ ㄒㄧㄢˇ ㄉㄜ˙)'], mnemonic: '聽起來像 fright (驚嚇)。這趟旅程「充滿憂慮與風險」，讓人很驚嚇。' },
+            { en: 'ought', zh: ['應該 (ㄧㄥ ㄍㄞ)'], mnemonic: '常和 to 連用 (ought to)。你「應該」要把功課寫完。' },
+            { en: 'naught', zh: ['零 (ㄌㄧㄥˊ)', '無 (ㄨˊ)'], mnemonic: 'n (no, 沒有) + aught (任何事物)。什麼都沒有，就是「零、無」。' },
+            { en: 'sought', zh: ['尋找的過去式 (ㄒㄩㄣˊ ㄓㄠˇ ㄉㄜ˙ ㄍㄨㄛˋ ㄑㄩˋ ㄕˋ)'], mnemonic: 'seek (尋找) 的過去式。字首都是 s，他四處「尋找」寶藏。' },
+            { en: 'taught', zh: ['教導的過去式 (ㄐㄧㄠ ㄉㄠˇ ㄉㄜ˙ ㄍㄨㄛˋ ㄑㄩˋ ㄕˋ)'], mnemonic: 'teach (教導) 的過去式。字首一樣是 t，而且裡面有 a（跟 teach 一樣有 a）。' },
+            { en: 'thought', zh: ['想法 (ㄒㄧㄤˇ ㄈㄚˇ)', '思考的過去式 (ㄙ ㄎㄠˇ ㄉㄜ˙ ㄍㄨㄛˋ ㄑㄩˋ ㄕˋ)'], mnemonic: 'think (思考) 的過去式，也可以當名詞「想法」。字首一樣是 th。' },
+            { en: 'trough', zh: ['飼料槽 (ㄙˋ ㄌㄧㄠˋ ㄘㄠˊ)', '低谷 (ㄉㄧ ㄍㄨˇ)'], mnemonic: '發音像 cough 加上 tr。農場裡裝滿食物給小豬吃的長方形「飼料槽」。' },
+            { en: 'honesty', zh: ['誠實 (ㄔㄥˊ ㄕˊ)'], mnemonic: 'honest (誠實的) + y (名詞字尾)。保持誠實是最好的美德。' },
+            { en: 'bored', zh: ['感到無聊的 (ㄍㄢˇ ㄉㄠˋ ㄨˊ ㄌㄧㄠˊ ㄉㄜ˙)'], mnemonic: 'bore (使無聊) + ed。字尾是 ed 通常形容「人」自己「感到無聊的」。' },
+            { en: 'boring', zh: ['令人無聊的 (ㄌㄧㄥˋ ㄖㄣˊ ㄨˊ ㄌㄧㄠˊ ㄉㄜ˙)'], mnemonic: 'bore (使無聊) + ing。字尾是 ing 通常形容「事情或東西」本身是「令人無聊的」。' },
+            { en: 'humorous', zh: ['幽默的 (ㄧㄡ ㄇㄛˋ ㄉㄜ˙)'], mnemonic: 'humor (幽默) + ous (充滿...的)。這個人很愛講笑話，非常「幽默」。' },
+            { en: 'husband', zh: ['丈夫 (ㄓㄤˋ ㄈㄨ)'], mnemonic: 'hus (house, 房子) + band (綁在一起)。和你一起住在房子裡、綁在一起過生活的人就是「丈夫」。' },
+            { en: 'control', zh: ['控制 (ㄎㄨㄥˋ ㄓˋ)'], mnemonic: '想到遊戲手把 (controller)！拿著手把就可以「控制」遊戲角色。' },
+            { en: 'almost', zh: ['幾乎 (ㄐㄧ ㄏㄨ)'], mnemonic: 'al (all, 全部) + most (大多數)。幾乎快要全部完成了！' },
+            { en: 'Far-away', zh: ['遙遠的 (ㄧㄠˊ ㄩㄢˇ ㄉㄜ˙)'], mnemonic: 'far (遠的) + away (離開/遠方)。遠遠地離開在天邊，就是「遙遠的」。' },
+            { en: 'allow', zh: ['允許 (ㄩㄣˇ ㄒㄩˇ)'], mnemonic: 'all (全部) + ow (low)。把門檻放低 (low)，「允許」全部的人都進來。' },
+            { en: 'couch', zh: ['沙發 (ㄕㄚ ㄈㄚ)'], mnemonic: '想到 couch potato (沙發馬鈴薯)，就是整天躺在「沙發」上看電視的人！' },
+            { en: 'leave', zh: ['離開 (ㄌㄧˊ ㄎㄞ)', '留下 (ㄌㄧㄡˊ ㄒㄧㄚˋ)'], mnemonic: '跟 leaf (葉子) 很像。秋天到了，葉子會「離開」樹枝飄落下來。' },
+            { en: 'miles', zh: ['英里 (ㄧㄥ ㄌㄧˇ)'], mnemonic: 'mile (英里) 的複數。發音像「邁爾斯」，走了一大段好幾「英里」的路。' }
         ];
 
         /* --- 語音朗讀 API --- */
@@ -527,7 +527,6 @@
             document.getElementById('exam-restart').style.display = 'none';
             document.getElementById('exam-retest').style.display = 'none';
             document.getElementById('wrong-words-summary').style.display = 'none';
-            document.getElementById('question').textContent = '請聽發音，拼出單字，並勾選所有正確的中文意思：';
             
             const answerInput = document.getElementById('exam-answer');
             answerInput.style.display = 'inline-block';
@@ -562,6 +561,7 @@
             answerInput.disabled = false; 
             answerInput.value = '';
             
+            document.getElementById('question').textContent = '請聽發音，拼出單字，並勾選所有正確的中文意思：';
             document.getElementById('question-number').textContent = `第 ${currentQuestion + 1} 題 / 共 ${totalQuestions} 題`;
             document.getElementById('exam-result').textContent = '';
             
