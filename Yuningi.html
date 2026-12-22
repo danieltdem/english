@@ -230,7 +230,7 @@
     <!-- 1. 首頁選單 -->
     <div id="menu-screen" class="container">
         <h1>寧寧的英文聽寫多選特訓</h1>
-        <p style="color: #aaa;">暗色特仕版（共 18 個單字）</p>
+        <p style="color: #aaa;">暗色特仕版（共 22 個單字）</p>
         <button class="menu-btn" onclick="goToExam()">
             <span class="ruby-text">ㄎㄞ ㄕˇ ㄎㄠˇ ㄕˋ</span>
             開始考試
@@ -250,7 +250,7 @@
 
         <div id="question-number" style="color:#ffeb3b; font-size:18px; margin-bottom:10px;"></div>
 
-        <button id="exam-speak-btn" class="small-btn" onclick="speakCurrentExamWord()" style="margin-bottom: 15px; font-size: 15px; padding: 8px 16px;">🔊 聽發音提示</button><br>
+        <button id="exam-tts-hint" class="small-btn" onclick="speakCurrentExamWord()" style="margin-bottom: 15px; font-size: 15px; padding: 8px 16px;">🔊 聽發音提示</button><br>
 
         <input type="text" id="exam-answer" class="exam-input" placeholder="1. 輸入英文拼寫 (大小寫皆可)" autocomplete="off">
 
@@ -261,7 +261,7 @@
         <button id="exam-submit" class="exam-btn">提交</button>
         <div id="exam-result" style="font-size: 18px; margin-top: 15px; font-weight: bold; line-height: 1.5;"></div>
         <div id="mnemonic" style="display: none;"></div>
-        <div id="score" style="font-size: 18px; margin-top: 20px; color: #aaa;">目前總分: 0</div>
+        <div id="score" style="font-size: 18px; margin-top: 20px; color: #aaa;">分數: 0 / 0</div>
 
         <div id="wrong-words-summary" style="display: none;"></div>
 
@@ -293,24 +293,28 @@
 
     <script>
         const words = [
-            { en: 'organization', zh: ['組織 (ㄗㄨˇ ㄓ)', '機構 (ㄐㄧ ㄍㄡˋ)'], mnemonic: 'organ (器官) + ize + ation。就像身體裡各種器官 (organ) 分工合作一樣，人們聚集起來分工合作就形成了一個「組織」或「機構」。' },
-            { en: 'misery', zh: ['痛苦 (ㄊㄨㄥˋ ㄎㄨˇ)', '悲慘 (ㄅㄟ ㄘㄢˇ)'], mnemonic: '聽起來像 miss (想念/錯過) + sorry (遺憾)。錯過了重要的人又感到遺憾，心裡一定非常「痛苦」與「悲慘」。' },
-            { en: 'widen', zh: ['變寬 (ㄅㄧㄢˋ ㄎㄨㄢ)', '加寬 (ㄐㄧㄚ ㄎㄨㄢ)'], mnemonic: 'wide (寬的) + en (使變成...)。讓一條路變得更寬 (wide)，就是「變寬」或「加寬」。' },
-            { en: 'disappoint', zh: ['使失望 (ㄕˇ ㄕ ㄨㄤˋ)'], mnemonic: 'dis (不/取消) + appoint (指派/約定)。原本約定好 (appoint) 的事情突然取消 (dis) 了，真的讓人很「失望」。' },
-            { en: 'puzzle', zh: ['拼圖 (ㄆㄧㄣ ㄊㄨˊ)', '難題 (ㄋㄢˊ ㄊㄧˊ)', '使困惑 (ㄕˇ ㄎㄨㄣˋ ㄏㄨㄛˋ)'], mnemonic: '想像你在玩一幅一千片的「拼圖」(puzzle)，怎麼拼都拼不出來，變成一個讓人很「困惑」的「難題」。' },
-            { en: 'argue', zh: ['爭論 (ㄓㄥ ㄌㄨㄣˋ)', '吵架 (ㄔㄠˇ ㄐㄧㄚˋ)'], mnemonic: '諧音像「阿公 (ar-gue)」。想像兩位阿公在下棋時意見不合，大聲地「爭論」和「吵架」起來。' },
-            { en: 'refuse', zh: ['拒絕 (ㄐㄩˋ ㄐㄩㄝˊ)'], mnemonic: 're (回/反) + fuse (熔化/結合)。把東西退回去、不願意結合在一起，就是「拒絕」。' },
-            { en: 'calves', zh: ['小牛們 (ㄒㄧㄠˇ ㄋㄧㄡˊ ㄇㄣ˙)', '小腿肚 (ㄒㄧㄠˇ ㄊㄨㄟˇ ㄉㄨˋ)'], mnemonic: 'calf (小牛 / 小腿肚) 的複數形（去 f 改 ves）。想像草地上有一群「小牛們」在奔跑，跑久了「小腿肚」會很痠喔！' },
-            { en: 'sure', zh: ['確定的 (ㄑㄩㄝˋ ㄉㄧㄥˋ ㄉㄜ˙)', '當然 (ㄉㄤ ㄖㄢˊ)'], mnemonic: '與 secure (安全的/穩固的) 同源。事情非常穩固可靠，所以你心裡非常「確定」，回答「當然」沒問題！' },
-            { en: 'match', zh: ['比賽 (ㄅㄧˇ ㄙㄞˋ)', '火柴 (ㄏㄨㄛˇ ㄔㄞˊ)', '相配 (ㄒㄧㄤ ㄆㄟˋ)'], mnemonic: '想像一場精彩的球類「比賽」(match)，兩支實力「相配」的隊伍打得像點燃「火柴」一樣火熱！' },
-            { en: 'clutch', zh: ['緊抓 (ㄐㄧㄣˇ ㄓㄨㄚ)', '離合器 (ㄌㄧˊ ㄏㄜˊ ㄑㄧˋ)'], mnemonic: '聽起來像 catch (抓住) + l。比 catch 更用力地抓住就是「緊抓」，汽車裡緊緊咬合傳動軸的零件也叫「離合器」。' },
-            { en: 'control', zh: ['控制 (ㄎㄨㄥˋ ㄓˋ)', '管理 (ㄍㄨㄢˇ ㄌㄧˇ)'], mnemonic: '手握遙控器 (remote control)，就能輕鬆「控制」和「管理」電視機。' },
-            { en: 'address', zh: ['地址 (ㄉㄧˋ ㄓˇ)', '演說 (ㄧㄢˇ ㄕㄨㄛ)', '處理 (ㄔㄨˇ ㄌㄧˇ)'], mnemonic: 'ad (朝向) + dress (整理/對準)。寫信要對準收件人的「地址」，上台對著大家說話是「演說」，直接面對問題就是「處理」。' },
-            { en: 'pour', zh: ['傾倒 (ㄑㄧㄥ ㄉㄠˋ)', '倒出 (ㄉㄠˋ ㄔㄨ)'], mnemonic: '聽起來像 poor (可憐的) 或「潑」。不小心把水「倒出」來潑濕了桌子，真是太可憐了。' },
-            { en: 'draft', zh: ['草稿 (ㄘㄠˇ ㄍㄠˇ)', '氣流 (ㄑㄧˋ ㄌㄧㄡˊ)', '徵兵 (ㄓㄥ ㄅㄧㄥ)'], mnemonic: '與 draw (畫/拉) 相關。先隨手畫出來的初步文章是「草稿」；拉進來的冷風是「氣流」，拉進軍隊就是「徵兵」。' },
-            { en: 'jewel', zh: ['寶石 (ㄅㄠˇ ㄕˊ)', '珠寶 (ㄓㄨ ㄅㄠˇ)'], mnemonic: '聽起來像「珠兒 (ju-el)」。閃閃發亮的「珠寶」和「寶石」就像一顆顆珍貴的珠兒。' },
-            { en: 'eastern', zh: ['東方的 (ㄉㄨㄥ ㄈㄤ ㄉㄜ˙)', '東部的 (ㄉㄨㄥ ㄅㄨˋ ㄉㄜ˙)'], mnemonic: 'east (東方) + ern (表示方向的字尾)。合起來就是「東方的」或「東部的」。' },
-            { en: 'balance', zh: ['平衡 (ㄆㄧㄥˊ ㄏㄥˊ)', '餘額 (ㄩˊ ㄜˊ)'], mnemonic: 'ba (bi，兩個) + lance (秤盤)。天平兩邊的秤盤一樣重就是「平衡」，帳本收支相抵後剩下的就是「餘額」。' }
+            { en: 'describe', zh: ['描述 (ㄇㄧㄠˊ ㄕㄨˋ)', '形容 (ㄒㄧㄥˊ ㄖㄨㄥˊ)'], mnemonic: 'de (向下/寫下) + scribe (寫)。把看到的畫面詳細寫下來，就是「描述」或「形容」。' },
+            { en: 'wonder', zh: ['想知道 (ㄒㄧㄤˇ ㄓ ㄉㄠˋ)', '驚奇 (ㄐㄧㄥ ㄑㄧˊ)', '奇蹟 (ㄑㄧˊ ㄐㄧ)'], mnemonic: '和 wander (漫遊) 長得很像，只差一個字母 o。在「奇蹟 (wonder)」般的世界裡漫遊，心裡充滿「驚奇」，也很「想知道」秘密。' },
+            { en: 'plastic', zh: ['塑膠 (ㄙㄨˋ ㄐㄧㄠ)', '塑膠的 (ㄙㄨˋ ㄐㄧㄠ ㄉㄜ˙)'], mnemonic: 'plast (塑形) + ic。可以隨意加熱塑形的材料，就是「塑膠」。' },
+            { en: 'herder', zh: ['牧羊人 (ㄇㄨˋ ㄧㄤˊ ㄖㄣˊ)', '牧民 (ㄇㄨˋ ㄇㄧㄣˊ)'], mnemonic: 'herd (獸群/牧群) + er (的人)。專門照顧一整群動物的人，就是「牧羊人」或「牧民」。' },
+            { en: 'cement', zh: ['水泥 (ㄕㄨㄟˇ ㄋㄧˊ)', '黏合 (ㄋㄧㄢˊ ㄏㄜˊ)'], mnemonic: '聽起來像 see men (看到男人們)。看到工人們正在攪拌「水泥」，把磚塊牢牢「黏合」起來。' },
+            { en: 'certainly', zh: ['當然 (ㄉㄤ ㄖㄢˊ)', '無疑地 (ㄨˊ ㄧˊ ㄉㄜ˙)'], mnemonic: 'certain (確定的) + ly (地)。非常確定、毫無疑問，就是「當然」或「無疑地」。' },
+            { en: 'rotate', zh: ['旋轉 (ㄒㄩㄢˊ ㄓㄨㄢˇ)', '輪流 (ㄌㄨㄣˊ ㄌㄧㄡˊ)'], mnemonic: 'rot (輪子，字根) + ate (動詞字尾)。像車輪一樣一直轉動，就是「旋轉」，也可以引申為大家「輪流」。' },
+            { en: 'thoughtful', zh: ['體貼的 (ㄊㄧˇ ㄊㄧㄝ ㄉㄜ˙)', '深思熟慮的 (ㄕㄣ ㄙ ㄕㄨˊ ㄌㄩˋ ㄉㄜ˙)'], mnemonic: 'thought (想法/思考) + ful (充滿的)。心裡充滿為別人著想的念頭，就是「體貼的」或「深思熟慮的」。' },
+            { en: 'spare', zh: ['備用的 (ㄅㄟˋ ㄩㄥˋ ㄉㄜ˙)', '空閒的 (ㄎㄨㄥˋ ㄒㄧㄢˊ ㄉㄜ˙)', '抽出 (ㄔㄡ ㄔㄨ)'], mnemonic: '想像車子後車廂的 spare tire (備胎)。多出來可以「備用」或「空閒」的時間，也能「抽出」來幫忙別人。' },
+            { en: 'frightful', zh: ['可怕的 (ㄎㄜˇ ㄆㄚˋ ㄉㄜ˙)', '驚人的 (ㄐㄧㄥ ㄖㄣˊ ㄉㄜ˙)'], mnemonic: 'fright (驚嚇/恐懼) + ful (充滿的)。充滿驚嚇的感覺，就是非常「可怕的」。' },
+            { en: 'background', zh: ['背景 (ㄅㄟˋ ㄐㄧㄥˇ)'], mnemonic: 'back (後面) + ground (地面/場景)。在主角後面的場景，就是「背景」。' },
+            { en: 'title', zh: ['標題 (ㄅㄧㄠ ㄊㄧˊ)', '頭銜 (ㄊㄡˊ ㄒㄧㄢˊ)', '冠軍 (ㄍㄨㄢˋ ㄐㄩㄣ)'], mnemonic: '聽起來像 tight (緊的) + le。文章最上面緊緊扣住主題的字就是「標題」，也能代表人的「頭銜」或比賽「冠軍」。' },
+            { en: 'surge', zh: ['湧現 (ㄩㄥˇ ㄒㄧㄢˋ)', '激增 (ㄐㄧ ㄗㄥ)', '浪潮 (ㄌㄤˋ ㄔㄠˊ)'], mnemonic: '聽起來像 surf (衝浪)。海上的巨大「浪潮」突然「湧現」，讓衝浪的人數瞬間「激增」。' },
+            { en: 'trouble', zh: ['麻煩 (ㄇㄚˊ ㄈㄢˊ)', '困難 (ㄎㄨㄣˋ ㄋㄢˊ)'], mnemonic: 't + double (雙倍的) 的諧音聯想。如果一個問題變成雙倍，那就真的是大「麻煩」和「困難」了！' },
+            { en: 'thunder', zh: ['雷聲 (ㄌㄟˊ ㄕㄥ)', '打雷 (ㄉㄚˇ ㄌㄟˊ)'], mnemonic: 'th + under (在下面)。天空「打雷」的時候，我們躲在屋簷下面 (under) 聽著轟隆隆的「雷聲」。' },
+            { en: 'record', zh: ['記錄 (ㄐㄧˋ ㄌㄨˋ)', '錄音 (ㄌㄨˋ ㄧㄣ)', '唱片 (ㄔㄤˋ ㄆㄧㄢˋ)'], mnemonic: 're (再一次) + cord (心/核心)。把重要的事情再一次刻在心裡保存下來，就是「記錄」，也可以指「錄音」或「唱片」。' },
+            { en: 'gather', zh: ['聚集 (ㄐㄩˋ ㄐㄧˊ)', '收集 (ㄕㄡ ㄐㄧˊ)'], mnemonic: '拼法像 together (一起) 的後半段。大家一起 (together) 走過來「聚集」，把東西「收集」起來。' },
+            { en: 'genius', zh: ['天才 (ㄊㄧㄢ ㄘㄞˊ)'], mnemonic: 'gen (基因/天生) + ius。天生就擁有超強頭腦和基因的人，就是「天才」。' },
+            { en: 'weight', zh: ['重量 (ㄓㄨㄥˋ ㄌㄧㄤˋ)', '體重 (ㄊㄧˇ ㄓㄨㄥˋ)'], mnemonic: 'w + eight (八)。站上體重計發現自己重了八 (eight) 公斤，趕快注意「體重」和「重量」！' },
+            { en: 'graceful', zh: ['優雅的 (ㄧㄡ ㄧㄚˇ ㄉㄜ˙)', '優美的 (ㄧㄡ ㄇㄟˇ ㄉㄜ˙)'], mnemonic: 'grace (優雅/風度) + ful (充滿的)。舉手投足都充滿風度，就是「優雅的」與「優美的」。' },
+            { en: 'purpose', zh: ['目的 (ㄇㄨˋ ㄉㄧˋ)', '意圖 (ㄧˋ ㄊㄨˊ)'], mnemonic: 'pur + pose (姿勢)。擺出這個姿勢 (pose) 是有特別的「目的」和「意圖」的。' },
+            { en: 'calendar', zh: ['日曆 (ㄖˋ ㄌㄧˋ)', '行事曆 (ㄒㄧㄥˊ ㄕˋ ㄌㄧˋ)'], mnemonic: 'cal (計算) + end (結束) + ar。用來計算每個月何時結束 (end) 的工具，就是「日曆」和「行事曆」。' }
         ];
 
         /* --- 語音朗讀 API --- */
@@ -321,7 +325,7 @@
                 utterance.lang = 'en-US';
                 window.speechSynthesis.speak(utterance);
             } else {
-                alert("很抱歉，您的瀏覽器目前不支援語音朗讀功能。");
+                alert('很抱歉，您的瀏覽器目前不支援語音朗讀功能。');
             }
         }
 
@@ -513,7 +517,7 @@
             isWaitingToContinue = false;
 
             document.getElementById('question').textContent = '請聽發音，拼出單字，並勾選所有正確的中文意思：';
-            document.getElementById('exam-speak-btn').style.display = 'inline-block';
+            document.getElementById('exam-tts-hint').style.display = 'inline-block';
             document.getElementById('exam-options').style.display = 'block';
             document.getElementById('exam-restart').style.display = 'none';
             document.getElementById('exam-retest').style.display = 'none';
@@ -639,7 +643,7 @@
             document.getElementById('mnemonic').style.display = 'none';
             document.getElementById('question').textContent = '🎯 測驗結束！';
             document.getElementById('question-number').textContent = '';
-            document.getElementById('exam-speak-btn').style.display = 'none';
+            document.getElementById('exam-tts-hint').style.display = 'none';
 
             document.getElementById('exam-answer').style.display = 'none';
             document.getElementById('exam-options').style.display = 'none';
