@@ -250,7 +250,7 @@
         
         <div id="question-number" style="color:#ffeb3b; font-size:18px; margin-bottom:10px;"></div>
 
-        <button id="exam-speak-btn" class="small-btn" onclick="speakCurrentExamWord()" style="margin-bottom: 15px; font-size: 15px; padding: 8px 16px;">🔊 聽發音提示</button><br>
+        <button class="small-btn" onclick="speakCurrentExamWord()" style="margin-bottom: 15px; font-size: 15px; padding: 8px 16px;">🔊 聽發音提示</button><br>
         
         <input type="text" id="exam-answer" class="exam-input" placeholder="1. 輸入英文拼寫 (大小寫皆可)" autocomplete="off">
         
@@ -261,7 +261,7 @@
         <button id="exam-submit" class="exam-btn">提交</button>
         <div id="exam-result" style="font-size: 18px; margin-top: 15px; font-weight: bold; line-height: 1.5;"></div>
         <div id="mnemonic" style="display: none;"></div>
-        <div id="score" style="font-size: 18px; margin-top: 20px; color: #aaa;">目前總分: 0</div>
+        <div id="score" style="font-size: 18px; margin-top: 20px; color: #aaa;">分數: 0 / 0</div>
         
         <div id="wrong-words-summary" style="display: none;"></div>
         
@@ -292,25 +292,24 @@
     </div>
 
     <script>
-        // 17 個新單字題庫（zh 欄位為陣列以支援多重選擇題）
         const words = [
-            { en: 'draw', zh: ['畫畫 (ㄏㄨㄚˋ ㄏㄨㄚˋ)', '拉 (ㄌㄚ)'], mnemonic: 'dr (doctor 醫生) + aw (saw 看到)。想像醫生把抽屜 (drawer) 「拉」出來，看到裡面有人在「畫畫」。' },
-            { en: 'interview', zh: ['採訪 (ㄘㄞˇ ㄈㄤˇ)', '面試 (ㄇㄧㄢˋ ㄕˋ)'], mnemonic: 'inter (互相) + view (看)。兩個人坐下來互相看著對方聊天提問，就是「採訪」或「面試」。' },
-            { en: 'reporter', zh: ['記者 (ㄐㄧˋ ㄓㄜˇ)'], mnemonic: 'report (報導) + er (的人)。專門負責新聞報導的人，就是「記者」。' },
-            { en: 'expert', zh: ['專家 (ㄓㄨㄢ ㄐㄧㄚ)'], mnemonic: 'ex (出來) + pert (部分/領域)。在某個領域表現非常突出、經驗豐富 (experience) 的人，就是「專家」。' },
-            { en: 'waddle', zh: ['搖搖擺擺地走 (ㄧㄠˊ ㄧㄠˊ ㄅㄞˇ ㄅㄞˇ ㄉㄜ˙ ㄗㄡˇ)'], mnemonic: '聽起來像 puddle (水窪)。想像小鴨子或企鵝踩在水窪裡，一左一右「搖搖擺擺地走」。' },
-            { en: 'mask', zh: ['面具 (ㄇㄧㄢˋ ㄐㄩˋ)', '口罩 (ㄎㄡˇ ㄓㄠˋ)'], mnemonic: 'm + ask (問)。戴上「面具」或「口罩」遮住臉，大家就會忍不住一直問 (ask)：「你是誰呀？」' },
-            { en: 'clear', zh: ['清楚的 (ㄑㄧㄥ ㄔㄨˇ ㄉㄜ˙)', '晴朗的 (ㄑㄧㄥˊ ㄌㄤˇ ㄉㄜ˙)', '清除 (ㄑㄧㄥ ㄔㄨˊ)'], mnemonic: '與 clean (乾淨的) 長得很像。把窗戶擦乾淨「清除」灰塵，視野就會變得很「清楚」、天空看起來很「晴朗」。' },
-            { en: 'pear', zh: ['梨子 (ㄌㄧˊ ㄗˇ)'], mnemonic: 'p + ear (耳朵)。想像把一顆「梨子」切開來，形狀長得有點像耳朵 (ear)！' },
-            { en: 'deer', zh: ['鹿 (ㄌㄨˋ)'], mnemonic: '發音跟 dear (親愛的) 一模一樣。森林裡的小「鹿」非常可愛，就像親愛的 (dear) 好朋友一樣。' },
-            { en: 'share', zh: ['分享 (ㄈㄣ ㄒㄧㄤˇ)'], mnemonic: '與 care (關心) 韻腳相同。因為關心 (care) 朋友，所以願意把好吃的東西「分享」給大家。' },
-            { en: 'square', zh: ['正方形 (ㄓㄥˋ ㄈㄤ ㄒㄧㄥˊ)', '廣場 (ㄍㄨㄤˇ ㄔㄤˇ)'], mnemonic: '四條邊都一樣長的「正方形」，城市裡四四方方的空地就叫做「廣場」。' },
-            { en: 'bread', zh: ['麵包 (ㄇㄧㄢˋ ㄅㄠ)'], mnemonic: 'b + read (閱讀)。想像早上邊吃「麵包」，邊閱讀 (read) 故事書！' },
-            { en: 'hole', zh: ['洞 (ㄉㄨㄥˋ)', '孔 (ㄎㄨㄥˇ)'], mnemonic: '發音跟 whole (整個) 一樣，但少了一個 w。原本是整個 (whole) 的東西，少了一塊就變成一個「洞」。' },
-            { en: 'lick', zh: ['舔 (ㄊㄧㄢˇ)'], mnemonic: '聽起來像 stick (棒子)。吃棒棒糖的時候，我們會伸出舌頭去「舔」它。' },
-            { en: 'cry', zh: ['哭 (ㄎㄨ)', '大喊 (ㄉㄚˋ ㄏㄢˇ)'], mnemonic: '與 dry (乾的) 只差第一個字母。難過「哭」完之後，要記得把眼淚擦乾 (dry)。' },
-            { en: 'bark', zh: ['狗叫 (ㄍㄡˇ ㄐㄧㄠˋ)', '樹皮 (ㄕㄨˋ ㄆㄧˊ)'], mnemonic: '聽起來像 park (公園)。小狗在公園 (park) 裡對著大樹的「樹皮」汪汪「狗叫」。' },
-            { en: 'lift', zh: ['舉起 (ㄐㄩˇ ㄑㄧˇ)', '電梯 (ㄉㄧㄢˋ ㄊㄧ)'], mnemonic: '與 left (左邊) 很像，中間換成直挺挺的 i。用力把重物往上「舉起」，或是搭「電梯」往上升。' }
+            { en: 'improve', zh: ['改善 (ㄍㄞˇ ㄕㄢˋ)', '進步 (ㄐㄧㄣˋ ㄅㄨˋ)'], mnemonic: 'im (進入) + prove (證明)。不斷證明自己變得更好，就是「改善」與「進步」。' },
+            { en: 'include', zh: ['包含 (ㄅㄠ ㄏㄢˊ)', '包括 (ㄅㄠ ㄍㄨㄚ)'], mnemonic: 'in (在裡面) + clude (關閉/關起來)。把東西都關在裡面，就是「包含」、「包括」。' },
+            { en: 'suggestion', zh: ['建議 (ㄐㄧㄢˋ ㄧˋ)', '提議 (ㄊㄧˊ ㄧˋ)'], mnemonic: 'suggest (建議) + ion (名詞字尾)。向別人提出的好點子就是「建議」。' },
+            { en: 'agree', zh: ['同意 (ㄊㄨㄥˊ ㄧˋ)', '贊成 (ㄗㄢˋ ㄔㄥˊ)'], mnemonic: 'a + gree (聽起來像 green 綠燈)。對方開了綠燈放行，代表他「同意」你的想法。' },
+            { en: 'disagree', zh: ['不同意 (ㄅㄨˋ ㄊㄨㄥˊ ㄧˋ)', '反對 (ㄈㄢˇ ㄉㄨㄟˋ)'], mnemonic: 'dis (否定/不) + agree (同意)。「不同意」也就是「反對」。' },
+            { en: 'fence', zh: ['柵欄 (ㄓㄚˋ ㄌㄢˊ)', '圍籬 (ㄨㄟˊ ㄌㄧˊ)'], mnemonic: '來自 defense (防禦)。用來保護房子、防禦外敵的木頭界線就是「柵欄」。' },
+            { en: 'board', zh: ['木板 (ㄇㄨˋ ㄅㄢˇ)', '布告欄 (ㄅㄨˋ ㄍㄠˋ ㄌㄢˊ)', '登機/上船 (ㄉㄥ ㄐㄧ / ㄕㄤˋ ㄔㄨㄢˊ)'], mnemonic: 'blackboard (黑板) 就是黑色的「木板」；以前上船要走過一塊木板，所以也代表「登機/上船」。' },
+            { en: 'headache', zh: ['頭痛 (ㄊㄡˊ ㄊㄨㄥˋ)'], mnemonic: 'head (頭) + ache (疼痛)。頭在痛，就是「頭痛」。' },
+            { en: 'bottle', zh: ['瓶子 (ㄆㄧㄥˊ ㄗ˙)'], mnemonic: '聽起來像「寶特(瓶)」。裝水或飲料的容器就是「瓶子」。' },
+            { en: 'course', zh: ['課程 (ㄎㄜˋ ㄔㄥˊ)', '路線 (ㄌㄨˋ ㄒㄧㄢˋ)'], mnemonic: '聽起來像 of course (當然)。當然 (of course) 你必須要上這門「課程」。' },
+            { en: 'basket', zh: ['籃子 (ㄌㄢˊ ㄗ˙)'], mnemonic: 'basketball (籃球) 就是把球投進「籃子 (basket)」裡的運動。' },
+            { en: 'courage', zh: ['勇氣 (ㄩㄥˇ ㄑㄧˋ)'], mnemonic: 'cour (心，來自法文 coeur) + age。從內心散發出來的強大力量就是「勇氣」。' },
+            { en: 'informal', zh: ['非正式的 (ㄈㄟ ㄓㄥˋ ㄕˋ ㄉㄜ˙)', '輕鬆隨意的 (ㄑㄧㄥ ㄙㄨㄥ ㄙㄨㄟˊ ㄧˋ ㄉㄜ˙)'], mnemonic: 'in (不/非) + formal (正式的)。不正式的場合，就是「非正式的」、「輕鬆隨意的」。' },
+            { en: 'court', zh: ['球場 (ㄑㄧㄡˊ ㄔㄤˇ)', '法院 (ㄈㄚˇ ㄩㄢˋ)'], mnemonic: 'basketball court 是籃「球場」；想像法官在「法院」裡像裁判吹哨一樣主持公道。' },
+            { en: 'crazy', zh: ['瘋狂的 (ㄈㄥ ㄎㄨㄤˊ ㄉㄜ˙)', '著迷的 (ㄓㄠˊ ㄇㄧˊ ㄉㄜ˙)'], mnemonic: '聽起來像 crack (裂開)。腦袋都快裂開了，做出非常「瘋狂的」舉動。' },
+            { en: 'badminton', zh: ['羽毛球 (ㄩˇ ㄇㄠˊ ㄑㄧㄡˊ)'], mnemonic: '拆成 bad (壞的) + min (迷你) + ton (噸)。想像這顆迷你「羽毛球」雖然輕，殺球起來卻重得像一噸！' },
+            { en: 'experience', zh: ['經驗 (ㄐㄧㄥ ㄧㄢˋ)', '經歷 (ㄐㄧㄥ ㄌㄧˋ)'], mnemonic: 'ex (出來) + peri (嘗試) + ence。親自走出來嘗試過各種事情，就會累積寶貴的「經驗」。' }
         ];
 
         /* --- 語音朗讀 API --- */
@@ -320,13 +319,11 @@
                 const utterance = new SpeechSynthesisUtterance(word);
                 utterance.lang = 'en-US';
                 window.speechSynthesis.speak(utterance);
-            } else {
-                alert("很抱歉，您的瀏覽器目前不支援語音朗讀功能喔！");
             }
         }
 
         function speakCurrentExamWord() {
-            if (questions[currentQuestion] && !isWaitingToContinue) {
+            if (questions[currentQuestion]) {
                 speakWord(questions[currentQuestion].en);
             }
         }
@@ -351,6 +348,7 @@
             document.getElementById('menu-screen').style.display = 'none';
             document.getElementById('exam-screen').style.display = 'block';
             document.getElementById('practice-screen').style.display = 'none';
+            document.getElementById('exam-options').style.display = 'block';
             startGame(words);
         }
 
@@ -513,7 +511,6 @@
             isWaitingToContinue = false;
             
             document.getElementById('question').textContent = '請聽發音，拼出單字，並勾選所有正確的中文意思：';
-            document.getElementById('exam-speak-btn').style.display = 'inline-block';
             document.getElementById('exam-options').style.display = 'block';
             document.getElementById('exam-restart').style.display = 'none';
             document.getElementById('exam-retest').style.display = 'none';
@@ -639,7 +636,6 @@
             document.getElementById('mnemonic').style.display = 'none';
             document.getElementById('question').textContent = '🎯 測驗結束！';
             document.getElementById('question-number').textContent = '';
-            document.getElementById('exam-speak-btn').style.display = 'none';
             
             document.getElementById('exam-answer').style.display = 'none';
             document.getElementById('exam-options').style.display = 'none';
@@ -674,14 +670,15 @@
         document.getElementById('exam-answer').addEventListener('keypress', (e) => {
             if (e.key === 'Enter') checkExamAnswer();
         });
-        document.getElementById('exam-restart').addEventListener('click', () => startGame(words));
+        document.getElementById('exam-restart').addEventListener('click', () => {
+            startGame(words);
+        });
         document.getElementById('exam-retest').addEventListener('click', () => {
             if (wrongWords.length > 0) {
                 const retestWords = words.filter(w => wrongWords.some(ww => ww.en === w.en));
                 startGame(retestWords);
             }
         });
-
     </script>
 </body>
 </html>
