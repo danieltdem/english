@@ -230,7 +230,7 @@
     <!-- 1. 首頁選單 -->
     <div id="menu-screen" class="container">
         <h1>寧寧的英文聽寫多選特訓</h1>
-        <p style="color: #aaa;">暗色特仕版（共 31 題）</p>
+        <p style="color: #aaa;">暗色特仕版（共 17 個單字）</p>
         <button class="menu-btn" onclick="goToExam()">
             <span class="ruby-text">ㄎㄞ ㄕˇ ㄎㄠˇ ㄕˋ</span>
             開始考試
@@ -250,7 +250,7 @@
         
         <div id="question-number" style="color:#ffeb3b; font-size:18px; margin-bottom:10px;"></div>
 
-        <button class="small-btn" onclick="speakCurrentExamWord()" style="margin-bottom: 15px; font-size: 15px; padding: 8px 16px;">🔊 聽發音提示</button><br>
+        <button id="exam-speak-btn" class="small-btn" onclick="speakCurrentExamWord()" style="margin-bottom: 15px; font-size: 15px; padding: 8px 16px;">🔊 聽發音提示</button><br>
         
         <input type="text" id="exam-answer" class="exam-input" placeholder="1. 輸入英文拼寫 (大小寫皆可)" autocomplete="off">
         
@@ -261,7 +261,7 @@
         <button id="exam-submit" class="exam-btn">提交</button>
         <div id="exam-result" style="font-size: 18px; margin-top: 15px; font-weight: bold; line-height: 1.5;"></div>
         <div id="mnemonic" style="display: none;"></div>
-        <div id="score" style="font-size: 18px; margin-top: 20px; color: #aaa;">分數: 0 / 0</div>
+        <div id="score" style="font-size: 18px; margin-top: 20px; color: #aaa;">目前總分: 0</div>
         
         <div id="wrong-words-summary" style="display: none;"></div>
         
@@ -292,47 +292,36 @@
     </div>
 
     <script>
-        // 31 個新單字，zh 為陣列以支援多選題
+        // 17 個新單字題庫（zh 欄位為陣列以支援多重選擇題）
         const words = [
-            { en: 'possessive', zh: ['所有格的 (ㄙㄨㄛˇ ㄧㄡˇ ㄍㄜˊ ㄉㄜ˙)', '佔有慾強的 (ㄓㄢˋ ㄧㄡˇ ㄩˋ ㄑㄧㄤˊ ㄉㄜ˙)'], mnemonic: 'possess (擁有) + ive (的)。很想要「擁有」一切，就是佔有慾強的、所有格的。' },
-            { en: 'adjective', zh: ['形容詞 (ㄒㄧㄥˊ ㄖㄨㄥˊ ㄘˊ)'], mnemonic: 'ad (加上) + ject (投擲) + ive。把描述「加在」名詞旁邊的字，就是形容詞。' },
-            { en: 'owner', zh: ['擁有者 (ㄩㄥ ㄧㄡˇ ㄓㄜˇ)', '主人 (ㄓㄨˇ ㄖㄣˊ)'], mnemonic: 'own (擁有) + er (的人)。擁有這件東西的人就是擁有者或主人。' },
-            { en: 'identify', zh: ['辨認 (ㄅㄧㄢˋ ㄖㄣˋ)', '認出 (ㄖㄣˋ ㄔㄨ)'], mnemonic: 'ID (身分證) + entify (動詞字尾)。看身分證 (ID) 來「辨認」出你是誰。' },
-            { en: 'aught', zh: ['任何事物 (ㄖㄣˋ ㄏㄜˊ ㄕˋ ㄨˋ)', '零 (ㄌㄧㄥˊ)'], mnemonic: '跟 ought (應該) 很像，把 o 換成 a (anything 的 a)，代表「任何事物」或「零」。' },
-            { en: 'bought', zh: ['買的過去式 (ㄇㄞˇ ㄉㄜ˙ ㄍㄨㄛˋ ㄑㄩˋ ㄕˋ)'], mnemonic: 'buy (買) 的過去式。字首一樣是 b，想像我昨天「買」了一個包 (b)。' },
-            { en: 'caught', zh: ['抓住的過去式 (ㄓㄨㄚ ㄓㄨˋ ㄉㄜ˙ ㄍㄨㄛˋ ㄑㄩˋ ㄕˋ)'], mnemonic: 'catch (抓住) 的過去式。字首一樣是 ca，抓 (catch) 住了就變成 caught。' },
-            { en: 'brought', zh: ['帶來的過去式 (ㄉㄞˋ ㄌㄞˊ ㄉㄜ˙ ㄍㄨㄛˋ ㄑㄩˋ ㄕˋ)'], mnemonic: 'bring (帶來) 的過去式。注意裡面有 r（跟 bring 一樣有 r），才不會跟 bought (買) 搞混喔！' },
-            { en: 'daughter', zh: ['女兒 (ㄋㄩˇ ㄦˊ)'], mnemonic: 'd + aughter。想像爸爸 (Dad) 牽著他的「女兒」(daughter)。' },
-            { en: 'cough', zh: ['咳嗽 (ㄎㄜˊ ㄙㄡˋ)'], mnemonic: '發音像「咳夫」。感冒了，一直「咳嗽」。' },
-            { en: 'distraught', zh: ['心煩意亂的 (ㄒㄧㄣ ㄈㄢˊ ㄧˋ ㄌㄨㄢˋ ㄉㄜ˙)', '非常焦慮的 (ㄈㄟ ㄔㄤˊ ㄐㄧㄠ ㄌㄩˋ ㄉㄜ˙)'], mnemonic: 'dis (分開) + traught (拉扯)。心被拉扯得四分五裂，當然會「心煩意亂、非常焦慮」。' },
-            { en: 'fought', zh: ['打架的過去式 (ㄉㄚˇ ㄐㄧㄚˋ ㄉㄜ˙ ㄍㄨㄛˋ ㄑㄩˋ ㄕˋ)', '戰鬥的過去式 (ㄓㄢˋ ㄉㄡˋ ㄉㄜ˙ ㄍㄨㄛˋ ㄑㄩˋ ㄕˋ)'], mnemonic: 'fight (打架/戰鬥) 的過去式。字首一樣是 f，昨天跟怪獸「戰鬥」過了。' },
-            { en: 'fraught', zh: ['充滿憂慮的 (ㄔㄨㄥ ㄇㄢˇ ㄧㄡ ㄌㄩˋ ㄉㄜ˙)', '伴隨風險的 (ㄅㄢˋ ㄙㄨㄟˊ ㄈㄥ ㄒㄧㄢˇ ㄉㄜ˙)'], mnemonic: '聽起來像 fright (驚嚇)。這趟旅程「充滿憂慮與風險」，讓人很驚嚇。' },
-            { en: 'ought', zh: ['應該 (ㄧㄥ ㄍㄞ)'], mnemonic: '常和 to 連用 (ought to)。你「應該」要把功課寫完。' },
-            { en: 'naught', zh: ['零 (ㄌㄧㄥˊ)', '無 (ㄨˊ)'], mnemonic: 'n (no, 沒有) + aught (任何事物)。什麼都沒有，就是「零、無」。' },
-            { en: 'sought', zh: ['尋找的過去式 (ㄒㄩㄣˊ ㄓㄠˇ ㄉㄜ˙ ㄍㄨㄛˋ ㄑㄩˋ ㄕˋ)'], mnemonic: 'seek (尋找) 的過去式。字首都是 s，他四處「尋找」寶藏。' },
-            { en: 'taught', zh: ['教導的過去式 (ㄐㄧㄠ ㄉㄠˇ ㄉㄜ˙ ㄍㄨㄛˋ ㄑㄩˋ ㄕˋ)'], mnemonic: 'teach (教導) 的過去式。字首一樣是 t，而且裡面有 a（跟 teach 一樣有 a）。' },
-            { en: 'thought', zh: ['想法 (ㄒㄧㄤˇ ㄈㄚˇ)', '思考的過去式 (ㄙ ㄎㄠˇ ㄉㄜ˙ ㄍㄨㄛˋ ㄑㄩˋ ㄕˋ)'], mnemonic: 'think (思考) 的過去式，也可以當名詞「想法」。字首一樣是 th。' },
-            { en: 'trough', zh: ['飼料槽 (ㄙˋ ㄌㄧㄠˋ ㄘㄠˊ)', '低谷 (ㄉㄧ ㄍㄨˇ)'], mnemonic: '發音像 cough 加上 tr。農場裡裝滿食物給小豬吃的長方形「飼料槽」。' },
-            { en: 'honesty', zh: ['誠實 (ㄔㄥˊ ㄕˊ)'], mnemonic: 'honest (誠實的) + y (名詞字尾)。保持誠實是最好的美德。' },
-            { en: 'bored', zh: ['感到無聊的 (ㄍㄢˇ ㄉㄠˋ ㄨˊ ㄌㄧㄠˊ ㄉㄜ˙)'], mnemonic: 'bore (使無聊) + ed。字尾是 ed 通常形容「人」自己「感到無聊的」。' },
-            { en: 'boring', zh: ['令人無聊的 (ㄌㄧㄥˋ ㄖㄣˊ ㄨˊ ㄌㄧㄠˊ ㄉㄜ˙)'], mnemonic: 'bore (使無聊) + ing。字尾是 ing 通常形容「事情或東西」本身是「令人無聊的」。' },
-            { en: 'humorous', zh: ['幽默的 (ㄧㄡ ㄇㄛˋ ㄉㄜ˙)'], mnemonic: 'humor (幽默) + ous (充滿...的)。這個人很愛講笑話，非常「幽默」。' },
-            { en: 'husband', zh: ['丈夫 (ㄓㄤˋ ㄈㄨ)'], mnemonic: 'hus (house, 房子) + band (綁在一起)。和你一起住在房子裡、綁在一起過生活的人就是「丈夫」。' },
-            { en: 'control', zh: ['控制 (ㄎㄨㄥˋ ㄓˋ)'], mnemonic: '想到遊戲手把 (controller)！拿著手把就可以「控制」遊戲角色。' },
-            { en: 'almost', zh: ['幾乎 (ㄐㄧ ㄏㄨ)'], mnemonic: 'al (all, 全部) + most (大多數)。幾乎快要全部完成了！' },
-            { en: 'Far-away', zh: ['遙遠的 (ㄧㄠˊ ㄩㄢˇ ㄉㄜ˙)'], mnemonic: 'far (遠的) + away (離開/遠方)。遠遠地離開在天邊，就是「遙遠的」。' },
-            { en: 'allow', zh: ['允許 (ㄩㄣˇ ㄒㄩˇ)'], mnemonic: 'all (全部) + ow (low)。把門檻放低 (low)，「允許」全部的人都進來。' },
-            { en: 'couch', zh: ['沙發 (ㄕㄚ ㄈㄚ)'], mnemonic: '想到 couch potato (沙發馬鈴薯)，就是整天躺在「沙發」上看電視的人！' },
-            { en: 'leave', zh: ['離開 (ㄌㄧˊ ㄎㄞ)', '留下 (ㄌㄧㄡˊ ㄒㄧㄚˋ)'], mnemonic: '跟 leaf (葉子) 很像。秋天到了，葉子會「離開」樹枝飄落下來。' },
-            { en: 'miles', zh: ['英里 (ㄧㄥ ㄌㄧˇ)'], mnemonic: 'mile (英里) 的複數。發音像「邁爾斯」，走了一大段好幾「英里」的路。' }
+            { en: 'draw', zh: ['畫畫 (ㄏㄨㄚˋ ㄏㄨㄚˋ)', '拉 (ㄌㄚ)'], mnemonic: 'dr (doctor 醫生) + aw (saw 看到)。想像醫生把抽屜 (drawer) 「拉」出來，看到裡面有人在「畫畫」。' },
+            { en: 'interview', zh: ['採訪 (ㄘㄞˇ ㄈㄤˇ)', '面試 (ㄇㄧㄢˋ ㄕˋ)'], mnemonic: 'inter (互相) + view (看)。兩個人坐下來互相看著對方聊天提問，就是「採訪」或「面試」。' },
+            { en: 'reporter', zh: ['記者 (ㄐㄧˋ ㄓㄜˇ)'], mnemonic: 'report (報導) + er (的人)。專門負責新聞報導的人，就是「記者」。' },
+            { en: 'expert', zh: ['專家 (ㄓㄨㄢ ㄐㄧㄚ)'], mnemonic: 'ex (出來) + pert (部分/領域)。在某個領域表現非常突出、經驗豐富 (experience) 的人，就是「專家」。' },
+            { en: 'waddle', zh: ['搖搖擺擺地走 (ㄧㄠˊ ㄧㄠˊ ㄅㄞˇ ㄅㄞˇ ㄉㄜ˙ ㄗㄡˇ)'], mnemonic: '聽起來像 puddle (水窪)。想像小鴨子或企鵝踩在水窪裡，一左一右「搖搖擺擺地走」。' },
+            { en: 'mask', zh: ['面具 (ㄇㄧㄢˋ ㄐㄩˋ)', '口罩 (ㄎㄡˇ ㄓㄠˋ)'], mnemonic: 'm + ask (問)。戴上「面具」或「口罩」遮住臉，大家就會忍不住一直問 (ask)：「你是誰呀？」' },
+            { en: 'clear', zh: ['清楚的 (ㄑㄧㄥ ㄔㄨˇ ㄉㄜ˙)', '晴朗的 (ㄑㄧㄥˊ ㄌㄤˇ ㄉㄜ˙)', '清除 (ㄑㄧㄥ ㄔㄨˊ)'], mnemonic: '與 clean (乾淨的) 長得很像。把窗戶擦乾淨「清除」灰塵，視野就會變得很「清楚」、天空看起來很「晴朗」。' },
+            { en: 'pear', zh: ['梨子 (ㄌㄧˊ ㄗˇ)'], mnemonic: 'p + ear (耳朵)。想像把一顆「梨子」切開來，形狀長得有點像耳朵 (ear)！' },
+            { en: 'deer', zh: ['鹿 (ㄌㄨˋ)'], mnemonic: '發音跟 dear (親愛的) 一模一樣。森林裡的小「鹿」非常可愛，就像親愛的 (dear) 好朋友一樣。' },
+            { en: 'share', zh: ['分享 (ㄈㄣ ㄒㄧㄤˇ)'], mnemonic: '與 care (關心) 韻腳相同。因為關心 (care) 朋友，所以願意把好吃的東西「分享」給大家。' },
+            { en: 'square', zh: ['正方形 (ㄓㄥˋ ㄈㄤ ㄒㄧㄥˊ)', '廣場 (ㄍㄨㄤˇ ㄔㄤˇ)'], mnemonic: '四條邊都一樣長的「正方形」，城市裡四四方方的空地就叫做「廣場」。' },
+            { en: 'bread', zh: ['麵包 (ㄇㄧㄢˋ ㄅㄠ)'], mnemonic: 'b + read (閱讀)。想像早上邊吃「麵包」，邊閱讀 (read) 故事書！' },
+            { en: 'hole', zh: ['洞 (ㄉㄨㄥˋ)', '孔 (ㄎㄨㄥˇ)'], mnemonic: '發音跟 whole (整個) 一樣，但少了一個 w。原本是整個 (whole) 的東西，少了一塊就變成一個「洞」。' },
+            { en: 'lick', zh: ['舔 (ㄊㄧㄢˇ)'], mnemonic: '聽起來像 stick (棒子)。吃棒棒糖的時候，我們會伸出舌頭去「舔」它。' },
+            { en: 'cry', zh: ['哭 (ㄎㄨ)', '大喊 (ㄉㄚˋ ㄏㄢˇ)'], mnemonic: '與 dry (乾的) 只差第一個字母。難過「哭」完之後，要記得把眼淚擦乾 (dry)。' },
+            { en: 'bark', zh: ['狗叫 (ㄍㄡˇ ㄐㄧㄠˋ)', '樹皮 (ㄕㄨˋ ㄆㄧˊ)'], mnemonic: '聽起來像 park (公園)。小狗在公園 (park) 裡對著大樹的「樹皮」汪汪「狗叫」。' },
+            { en: 'lift', zh: ['舉起 (ㄐㄩˇ ㄑㄧˇ)', '電梯 (ㄉㄧㄢˋ ㄊㄧ)'], mnemonic: '與 left (左邊) 很像，中間換成直挺挺的 i。用力把重物往上「舉起」，或是搭「電梯」往上升。' }
         ];
 
         /* --- 語音朗讀 API --- */
         function speakWord(word) {
             if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
                 const utterance = new SpeechSynthesisUtterance(word);
                 utterance.lang = 'en-US';
                 window.speechSynthesis.speak(utterance);
+            } else {
+                alert("很抱歉，您的瀏覽器目前不支援語音朗讀功能喔！");
             }
         }
 
@@ -362,7 +351,6 @@
             document.getElementById('menu-screen').style.display = 'none';
             document.getElementById('exam-screen').style.display = 'block';
             document.getElementById('practice-screen').style.display = 'none';
-            document.getElementById('exam-options').style.display = 'block';
             startGame(words);
         }
 
@@ -524,6 +512,9 @@
             wrongWords = [];
             isWaitingToContinue = false;
             
+            document.getElementById('question').textContent = '請聽發音，拼出單字，並勾選所有正確的中文意思：';
+            document.getElementById('exam-speak-btn').style.display = 'inline-block';
+            document.getElementById('exam-options').style.display = 'block';
             document.getElementById('exam-restart').style.display = 'none';
             document.getElementById('exam-retest').style.display = 'none';
             document.getElementById('wrong-words-summary').style.display = 'none';
@@ -561,7 +552,6 @@
             answerInput.disabled = false; 
             answerInput.value = '';
             
-            document.getElementById('question').textContent = '請聽發音，拼出單字，並勾選所有正確的中文意思：';
             document.getElementById('question-number').textContent = `第 ${currentQuestion + 1} 題 / 共 ${totalQuestions} 題`;
             document.getElementById('exam-result').textContent = '';
             
@@ -649,6 +639,7 @@
             document.getElementById('mnemonic').style.display = 'none';
             document.getElementById('question').textContent = '🎯 測驗結束！';
             document.getElementById('question-number').textContent = '';
+            document.getElementById('exam-speak-btn').style.display = 'none';
             
             document.getElementById('exam-answer').style.display = 'none';
             document.getElementById('exam-options').style.display = 'none';
@@ -683,17 +674,14 @@
         document.getElementById('exam-answer').addEventListener('keypress', (e) => {
             if (e.key === 'Enter') checkExamAnswer();
         });
-        document.getElementById('exam-restart').addEventListener('click', () => {
-            document.getElementById('exam-options').style.display = 'block';
-            startGame(words);
-        });
+        document.getElementById('exam-restart').addEventListener('click', () => startGame(words));
         document.getElementById('exam-retest').addEventListener('click', () => {
             if (wrongWords.length > 0) {
-                document.getElementById('exam-options').style.display = 'block';
                 const retestWords = words.filter(w => wrongWords.some(ww => ww.en === w.en));
                 startGame(retestWords);
             }
         });
+
     </script>
 </body>
 </html>
